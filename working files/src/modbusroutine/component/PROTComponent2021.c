@@ -27,22 +27,6 @@ int getFileZNMAXRegister20(int recordNumber, int registerNumber, int recordLen);
 int setFileZNMAXRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
 int postFileZNMAXRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
 
-int getFileRPNRegister20(int recordNumber, int registerNumber, int recordLen);
-int setFileRPNRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-int postFileRPNRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-
-int getFileZSXRegister20(int recordNumber, int registerNumber, int recordLen);
-int setFileZSXNRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-int postFileZSXRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-
-int getFileZNXRegister20(int recordNumber, int registerNumber, int recordLen);
-int setFileZNXNRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-int postFileZNXRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-
-int getFileBRPRegister20(int recordNumber, int registerNumber, int recordLen);
-int setFileBRPRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-int postFileBRPRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
-
 int getFileUPRegister20(int recordNumber, int registerNumber, int recordLen);
 int setFileUPRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);
 int postFileUPRegister21(int recordNumber, int recordLen, unsigned short *dataPacket);

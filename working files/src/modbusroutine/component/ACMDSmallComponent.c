@@ -1720,7 +1720,7 @@ int writeACMDSmallActualDataBit(int inOffset, int dataBit)
     return activationFunction(RANG_SMALL_LF16, actControl, dataBit);
 
   case BITACMD1729://Скидання блокування РПН
-    return 0;
+    return activationFunction(RANG_SMALL_CLEAR_BLK_RPN, actControl, dataBit);
 
   case BITACMD1752://Знизити від ВР
     return 0;

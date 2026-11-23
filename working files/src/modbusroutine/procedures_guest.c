@@ -27,6 +27,13 @@ int analogDRegSource(int registerNumber, int recordLen);
 //сработавшие источники запуска регистратора
 #define REGISTERS_ACTIONREG 32
 
+// 0 - f ТС1
+#define FRQtc1 (_NUMBER_ANALOG_CANALES_AR + 0)
+// 1 - f ТС2
+#define FRQtc2 (_NUMBER_ANALOG_CANALES_AR + 1)
+// 2 - Положення регулятора
+#define PR (_NUMBER_ANALOG_CANALES_AR + 2)
+
 //Ідентитифікатор каналу - 16 ASCII символів
 #if (((MODYFIKACIA_VERSII_PZ / 10) & 0x1) != 0)
 static const char idetyficator_rang
@@ -576,8 +583,8 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
   I_UAB_TN2,
 */
     char idetyficator[AR_NUMBER_ANALOG_CANALES][16] = {
-      "IA_1            ", "UAB_TN1         ", "IA_2            ",
-      "UAB_TN2         ", "1               ", "2               ",
+      "I TC1           ", "U ТС1           ", "I ТС2           ",
+      "U ТС2           ", "f ТС1           ", "f ТС2           ",
       "3               "
       };
 
@@ -626,7 +633,7 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
           //Одиниці вимірювання - 2 ASCII символів
           unsigned int const amp = ('A' | (' ' << 8));
           unsigned int const volt = ('V' | (' ' << 8));
-//          unsigned int const Hz_string = ('H' | ('z' << 8));
+          unsigned int const Hz_string = ('H' | ('z' << 8));
 //          unsigned int const Phi_string = (' ' | (' ' << 8));
           switch (subObj)
           {
@@ -636,6 +643,9 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
             case I_UAB_TN1:
             case I_UAB_TN2:
               return volt;
+            case FRQtc1:
+            case FRQtc2:
+              return Hz_string;
             default: return (' ' | (' ' << 8));
           }
 /*
@@ -688,8 +698,11 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
             case I_UAB_TN1:
             case I_UAB_TN2:
                return (1000 * MNOGNYK_U) >> (VAGA_DILENNJA_U + 4);
+            case FRQtc1:
+            case FRQtc2:
+              return (1000); //щоб при діленні на 1000000 отримати 0,001
           }
-          return 100;         //заглушка
+          return 1;         //заглушка
         }                     // case 19
       case 20:                //Добавочное смещение
         //Додаткове зміщення
@@ -717,8 +730,11 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
             case I_UAB_TN1:
             case I_UAB_TN2:
                return 0;//(1000 * MNOGNYK_U) >> (VAGA_DILENNJA_U + 4);
+            case FRQtc1:
+            case FRQtc2:
+            return (30 * 1000); //щоб при ділення на 1000 отримати 30
           }
-        return 100; //заглушка
+        return 0; //заглушка
       case 21:      //Сдвиг времени канала (µs)
         //Зсув у часі
         return 0; //Час зсуву відпосно початку зчитування
@@ -746,6 +762,11 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
             case I_UAB_TN1:
             case I_UAB_TN2:
                return -32767;
+            case FRQtc1:
+            case FRQtc2:
+               return (MIN_FREQUENCY);
+            case PR:
+               return 0;
           }
         return 0; //заглушка
       case 23:    //Верхний предел значений
@@ -771,7 +792,11 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
             case I_IA_2:
             case I_UAB_TN1:
             case I_UAB_TN2:
+            case PR:
                return 32767;
+            case FRQtc1:
+            case FRQtc2:
+               return (MAX_FREQUENCY);
           }
         return 0; //заглушка
       case 24:    //Первичный коэф. трансф. offsetRegister

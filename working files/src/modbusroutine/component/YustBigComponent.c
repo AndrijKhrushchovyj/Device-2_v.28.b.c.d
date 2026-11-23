@@ -1,7 +1,7 @@
 //начальный регистр в карте памяти
 #define BEGIN_ADR_REGISTER 61948
 //конечный регистр в карте памяти
-#define END_ADR_REGISTER 63472
+#define END_ADR_REGISTER 63474
 
 #include "header.h"
 #include "variables_external_m.h"
