@@ -38,9 +38,9 @@ int getAISmallModbusRegister_guest(int offset)
     return (measurement_low[IM_UAB_TN2] >> 3) &0xFFFF;
 
   case 620://Напруга Uлог 5.19-5.18
-   return 0;
+   return (adc2_channel0_averange_low>> 3) &0xFFFF;
   case 621://Напруга Uлог 5.18-5.17 
-   return 0;
+   return (adc2_channel1_averange_low>> 3) &0xFFFF;
   case 622://Напруга Uс1с2
     return (measurement_low[IM_UC1C2] >> 3) &0xFFFF;
   case 623://Напруга Uр1р2
@@ -51,24 +51,24 @@ int getAISmallModbusRegister_guest(int offset)
       if (
         (measurement_low[IM_UC1C2] > PORIG_CHUTLYVOSTI_DETECTORA_KUTA))
       {
-        return angle_selsyn;
+        return angle_selsyn&0xFFFF;
       }//if
    return 0xFFFF;
 
   case 631://Положення РПН
-   return 0;
+   return current_step &0xFFFF;
   case 632://Перемикання РПН за поточну добу
-   return 0;
+   return counter_today.count &0xFFFF;
   case 633://Перемикання РПН за поточну добу
-   return 0;
+   return (counter_today.count>>16) &0xFFFF;
   case 634://Перемикання РПН за попередню добу
-   return 0;
+   return counter_previous_day.count &0xFFFF;
   case 635://Перемикання РПН за попередню добу
-   return 0;
+   return (counter_previous_day.count>>16) &0xFFFF;
   case 636://Загальна кількість перемикань РПН
-   return 0;
+   return counter_total &0xFFFF;
   case 637://Загальна кількість перемикань РПН
-   return 0;
+   return (counter_total>>16) &0xFFFF;
 
   }//switch
   return 0;

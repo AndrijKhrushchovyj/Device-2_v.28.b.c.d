@@ -1729,6 +1729,11 @@ int writeACMDSmallActualDataBit(int inOffset, int dataBit)
     return 0;
 
   case BITACMD1772://Скидання загальної кількості перемикань РПН
+    if(_CHECK_SET_BIT(active_functions, RANG_MISCEVE_DYSTANCIJNE) != 0) return MARKER_ERRORPERIMETR;
+    if(actControl&&dataBit)
+    {
+     restart_counter = 1;
+    }//if
     return 0;
 
   case BITACMD1776://Режим керування Дистанційний від ВР
