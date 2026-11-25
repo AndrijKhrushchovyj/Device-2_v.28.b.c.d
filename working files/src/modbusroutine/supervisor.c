@@ -812,8 +812,6 @@ int superPostWriteAction(void)
     if(((result==ERROR_VALID2) || (result==ERROR_VALID3))) break;
     result=postPREGBigWriteAction();
     if(((result==ERROR_VALID2) || (result==ERROR_VALID3))) break;
-    result=postREG1BigWriteAction();
-    if(((result==ERROR_VALID2) || (result==ERROR_VALID3))) break;
     result=postREG2BigWriteAction();
     if(((result==ERROR_VALID2) || (result==ERROR_VALID3))) break;
     result=postYustBigWriteAction();
@@ -880,7 +878,6 @@ int getModbusRegister(int adrReg)
   if((result = getKEYSmallModbusRegister(adrReg))!=MARKER_OUTPERIMETR) return result;
   if((result = getPKVBigModbusRegister(adrReg))!=MARKER_OUTPERIMETR) return result;
   if((result = getPREGBigModbusRegister(adrReg))!=MARKER_OUTPERIMETR) return result;
-  if((result = getREG1BigModbusRegister(adrReg))!=MARKER_OUTPERIMETR) return result;
   if((result = getREG2BigModbusRegister(adrReg))!=MARKER_OUTPERIMETR) return result;
   if((result = getRPRSmallModbusRegister(adrReg))!=MARKER_OUTPERIMETR) return result;
 #if (((MODYFIKACIA_VERSII_PZ / 10) & 0x1) != 0)
@@ -1038,7 +1035,7 @@ void superClearActiveActualData(void)
 
 int passwordImunitetRegYUSTBigComponent(int adrReg);
 int passwordImunitetRegPKVBigComponent(int adrReg);
-int passwordImunitetRegREG1BigComponent(int adrReg);
+//int passwordImunitetRegREG1BigComponent(int adrReg);
 int passwordImunitetBitACMDSmallComponent(int adrBit);
 int passwordImunitetBit(int adrBit)
 {
@@ -1049,7 +1046,7 @@ int passwordImunitetBit(int adrBit)
 int passwordImunitetReg(int adrReg)
 {
   if(passwordImunitetRegPKVBigComponent(adrReg)==MARKER_OUTPERIMETR &&
-      passwordImunitetRegREG1BigComponent(adrReg)==MARKER_OUTPERIMETR &&
+//      passwordImunitetRegREG1BigComponent(adrReg)==MARKER_OUTPERIMETR &&
       passwordImunitetRegYUSTBigComponent(adrReg)==MARKER_OUTPERIMETR) return 1;//имунитета нет
   return 0;//имунитет есть
 }//passwordImunitetReg(int adrReg)

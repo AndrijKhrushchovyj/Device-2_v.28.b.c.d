@@ -1720,7 +1720,7 @@ int writeACMDSmallActualDataBit(int inOffset, int dataBit)
     return activationFunction(RANG_SMALL_LF16, actControl, dataBit);
 
   case BITACMD1729://Скидання блокування РПН
-    return 0;
+    return activationFunction(RANG_SMALL_CLEAR_BLK_RPN, actControl, dataBit);
 
   case BITACMD1752://Знизити від ВР
     return 0;
@@ -1729,6 +1729,11 @@ int writeACMDSmallActualDataBit(int inOffset, int dataBit)
     return 0;
 
   case BITACMD1772://Скидання загальної кількості перемикань РПН
+    if(_CHECK_SET_BIT(active_functions, RANG_MISCEVE_DYSTANCIJNE) != 0) return MARKER_ERRORPERIMETR;
+    if(actControl&&dataBit)
+    {
+     restart_counter = 1;
+    }//if
     return 0;
 
   case BITACMD1776://Режим керування Дистанційний від ВР

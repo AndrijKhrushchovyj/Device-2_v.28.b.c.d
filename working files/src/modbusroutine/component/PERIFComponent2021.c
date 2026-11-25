@@ -351,6 +351,15 @@ int postPERIFComponentAction21(int fileNumber, int recordNumber, int recordLen, 
      return postFileREGANLRegister21(recordNumber, recordLen, dataPacket); 
    case FILEPERIF_REGDISREGISTER2021:
      return postFileREGDISRegister21(recordNumber, recordLen, dataPacket); 
+
+   case FILEPERIF_RPNREGISTER2021:
+     return postFileRPNRegister21(recordNumber, recordLen, dataPacket); 
+   case FILEPERIF_ZSXREGISTER2021:
+     return postFileZSXRegister21(recordNumber, recordLen, dataPacket); 
+   case FILEPERIF_ZNXREGISTER2021:
+     return postFileZNXRegister21(recordNumber, recordLen, dataPacket); 
+   case FILEPERIF_BRPREGISTER2021:
+     return postFileBRPRegister21(recordNumber, recordLen, dataPacket); 
  }//switch(fileNumber)
 
  return MARKER_ERRORPERIMETR;

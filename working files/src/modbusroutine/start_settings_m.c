@@ -18,7 +18,6 @@ void global_component_installation(void) {
   constructorAISmallComponent(&(config_array[AISMALLCOMPONENT]));//подготовка компонента aismall
   constructorPKVBigComponent(&(config_array[PKVBIGCOMPONENT]));//подготовка компонента pkv
   constructorPREGBigComponent(&(config_array[PREGBIGCOMPONENT]));//подготовка компонента preg
-  constructorREG1BigComponent(&(config_array[REG1BIGCOMPONENT]));//подготовка компонента reg1
   constructorREG2BigComponent(&(config_array[REG2BIGCOMPONENT]));//подготовка компонента reg2
 #if (((MODYFIKACIA_VERSII_PZ / 10) & 0x1) != 0)
   constructorGOOSSmallComponent(&(config_array[GOOSSMALLCOMPONENT]));//подготовка компонента goos
