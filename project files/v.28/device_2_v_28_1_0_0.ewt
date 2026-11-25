@@ -2616,9 +2616,6 @@
                             <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\PROTComponent2021.c</name>
                         </file>
                         <file>
-                            <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\REG1BigComponent.c</name>
-                        </file>
-                        <file>
                             <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\REG2BigComponent.c</name>
                         </file>
                         <file>
