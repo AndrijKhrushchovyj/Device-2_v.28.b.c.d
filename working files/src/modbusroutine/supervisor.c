@@ -320,9 +320,13 @@ int superWriter21func(int fileNumber, int recordNumber, int recordLen, unsigned 
 
   if(result==MARKER_OUTPERIMETR) return result;
 */
-  if((result = setPERIFComponentRegister21(fileNumber, recordNumber, recordLen, dataPacket))!=MARKER_OUTPERIMETR) return result;
-  if((result = setPROTComponentRegister21(fileNumber, recordNumber, recordLen, dataPacket))!=MARKER_OUTPERIMETR) return result;
-  if((result = setUVVComponentRegister21(fileNumber, recordNumber, recordLen, dataPacket))!=MARKER_OUTPERIMETR) return result;
+  for(int i=0; i< 1; i++)
+  {
+  if((result = setPERIFComponentRegister21(fileNumber, recordNumber, recordLen, dataPacket))!=MARKER_OUTPERIMETR) break;
+  if((result = setPROTComponentRegister21(fileNumber, recordNumber, recordLen, dataPacket))!=MARKER_OUTPERIMETR) break;
+  if((result = setUVVComponentRegister21(fileNumber, recordNumber, recordLen, dataPacket))!=MARKER_OUTPERIMETR) break;
+  }//for
+  if(result != 0) return result;
 /*
   for(int i=0; i<TOTAL_COMPONENT2021; i++)
   {
