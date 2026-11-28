@@ -8596,7 +8596,7 @@ void main_manu_function(void)
 
                 if (current_ekran.edition == 2)
                   make_ekran_ask_rewrite();
-                else if (current_ekran.edition == 3)
+                else if ((current_ekran.edition >= 3) && (current_ekran.edition <= 4))
                 {
                   static unsigned char const information_about_error1[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
                     {
@@ -8604,8 +8604,18 @@ void main_manu_function(void)
                       " Вих.за діапазон",
                       "  Out of Limits ",
                       "Вых.за диапазон "};
+                  const unsigned char information_about_error3[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
+                    {
+                      "  Неверный шаг  ",
+                      "  Невірний крок ",
+                      "   Wrong step   ",
+                      " Неверный шаг   "};
 
-                  static unsigned char const(*point_to_information_about_error)[MAX_COL_LCD] = information_about_error1;
+                  unsigned char const(*point_to_information_about_error)[MAX_COL_LCD] = information_about_error1;
+                  if (current_ekran.edition == 4)
+                  {
+                    point_to_information_about_error = information_about_error3;
+                  }
                   make_ekran_about_error(point_to_information_about_error);
                 }
                 else
