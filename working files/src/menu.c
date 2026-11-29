@@ -12926,9 +12926,18 @@ void main_manu_function(void)
                                                                       NUMBER_UP_SIGNAL_FOR_RANG_SMALL,
                                                                       NUMBER_EL_SIGNAL_FOR_RANG_SMALL);
 
-                    //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
-                    if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                    if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_INPUT_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_INPUT_1 + NUMBER_INPUTS - 1)))
                     {
+                      //Дискретні входи
+                      if (_CHECK_SET_BIT(binary_input_signals, current_ekran.index_position) == 0)
+                      {
+                        found_new_index = 0;
+                        current_ekran.index_position++;
+                      }
+                    }
+                    else if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                    {
+                      //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
                       uint32_t mode = (current_settings.buttons_mode >> (current_ekran.current_level - EKRAN_RANGUVANNJA_BUTTON_1)) & 0x1;
                       if (_CHECK_SET_BIT(buttons_mode[mode], current_ekran.index_position) == 0)
                       {
@@ -14790,9 +14799,18 @@ void main_manu_function(void)
                                                                         NUMBER_UP_SIGNAL_FOR_RANG_SMALL,
                                                                         NUMBER_EL_SIGNAL_FOR_RANG_SMALL);
 
-                      //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
-                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_INPUT_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_INPUT_1 + NUMBER_INPUTS - 1)))
                       {
+                        //Дискретні входи
+                        if (_CHECK_SET_BIT(binary_input_signals, current_ekran.index_position) == 0)
+                        {
+                          found_new_index = 0;
+                          current_ekran.index_position--;
+                        }
+                      }
+                      else if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      {
+                        //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
                         uint32_t mode = (current_settings.buttons_mode >> (current_ekran.current_level - EKRAN_RANGUVANNJA_BUTTON_1)) & 0x1;
                         if (_CHECK_SET_BIT(buttons_mode[mode], current_ekran.index_position) == 0)
                         {
@@ -15467,9 +15485,18 @@ void main_manu_function(void)
                                                                         NUMBER_UP_SIGNAL_FOR_RANG_SMALL,
                                                                         NUMBER_EL_SIGNAL_FOR_RANG_SMALL);
 
-                      //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
-                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_INPUT_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_INPUT_1 + NUMBER_INPUTS - 1)))
                       {
+                        //Дискретні входи
+                        if (_CHECK_SET_BIT(binary_input_signals, current_ekran.index_position) == 0)
+                        {
+                          found_new_index = 0;
+                          current_ekran.index_position++;
+                        }
+                      }
+                      else if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      {
+                        //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
                         uint32_t mode = (current_settings.buttons_mode >> (current_ekran.current_level - EKRAN_RANGUVANNJA_BUTTON_1)) & 0x1;
                         if (_CHECK_SET_BIT(buttons_mode[mode], current_ekran.index_position) == 0)
                         {
