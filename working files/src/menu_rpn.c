@@ -540,7 +540,7 @@ void make_ekran_control_rpn()
        "  Основной ТН2  ",
        "   Разр.Тест    ",
        "   Блок.от ОП   ",
-       "Выбор перемыкача"},
+       " Выбор переключ."},
       {" Трансформатор  ",
        "      Режим     ",
        "     Режим ТМ   ",
@@ -560,7 +560,7 @@ void make_ekran_control_rpn()
        "  VT2 is Main   ",
        "  Permit Test   ",
        "  Def.Pos.Blc.  ",
-       "Выбор перемыкача"},
+       " Выбор переключ."},
       {" Трансформатор  ",
        "      Режим     ",
        "     Режим ТМ   ",
@@ -570,7 +570,7 @@ void make_ekran_control_rpn()
        "  Основной ТН2  ",
        "   Разр.Тест    ",
        "   Блок.от ОП   ",
-       "Выбор перемыкача"}};
+       " Выбор переключ."}};
   const unsigned char information[MAX_ROW_FOR_CONTROL_RPN][MAX_NAMBER_LANGUAGE][2][MAX_COL_LCD] =
     {
       {{"     2 обм.     ", "     3 обм.     "},

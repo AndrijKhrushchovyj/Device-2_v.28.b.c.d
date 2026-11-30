@@ -12,6 +12,16 @@ static int32_t timerWaitReprogram = -1;
 size_t head_queue_dr = 0;
 
 /*****************************************************/
+//Функція оновлення біту стану сигналу
+/*****************************************************/
+inline static void update_bit(unsigned int *const array, size_t const number_bit, bool const state)
+{
+  _CLEAR_BIT(array, number_bit);
+  array[number_bit >> 5] |= (state << (number_bit & 0x1f));
+}
+/*****************************************************/
+
+/*****************************************************/
 //Функція обробки таймерів
 /*****************************************************/
 inline void clocking_global_timers(void)
@@ -721,7 +731,7 @@ inline void ZSKh_handler(unsigned int *p_active_functions)
 
   //Вихід схеми ЗСХ
   /***/
-  p_active_functions[RANG_ZSKh >> 5] |= (_GET_STATE(logic_ZSKh_0, 10) << (RANG_ZSKh & 0x1f));
+  update_bit(p_active_functions, RANG_ZSKh, _GET_STATE(logic_ZSKh_0, 10));
   /***/
 }
 /*****************************************************/
@@ -787,9 +797,9 @@ inline void ZNKh_handler(unsigned int *p_active_functions, unsigned int number_g
 
   //Вихідні сигнали ЗНХ
   /***/
-  p_active_functions[RANG_ZNKh_IR >> 5] |= (_GET_STATE(logic_ZNKh_0, 12) << (RANG_ZNKh_IR & 0x1f));
-  p_active_functions[RANG_ZNKh_BR >> 5] |= (_GET_STATE(trigger_ZNKh_0, 3) << (RANG_ZNKh_BR & 0x1f));
-  p_active_functions[RANG_ZNKh >> 5] |= (_GET_STATE(logic_ZNKh_0, 27) << (RANG_ZNKh & 0x1f));
+  update_bit(p_active_functions, RANG_ZNKh_IR, _GET_STATE(logic_ZNKh_0, 12));
+  update_bit(p_active_functions, RANG_ZNKh_BR, _GET_STATE(trigger_ZNKh_0, 3));
+  update_bit(p_active_functions, RANG_ZNKh, _GET_STATE(logic_ZNKh_0, 27));
   /***/
 }
 /*****************************************************/
@@ -1363,13 +1373,13 @@ inline void RPN_handler(unsigned int triple_wound, unsigned int number_main_cana
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage >= (setpoint_rpn_osn + pivshyryna_zony))) << 6;
   else
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage >= (setpoint_rpn_osn + pivshyryna_zony) * KOEF_POVERNENNJA_U_DOWN / DILNYK_KOEF_POVERNENNJA_U)) << 6;
-  p_active_functions[RANG_PO1_U_OSN_RPN >> 5] |= (signal_tmp << (RANG_PO1_U_OSN_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO1_U_OSN_RPN, signal_tmp);
 
   if (_CHECK_SET_BIT(active_functions, RANG_PO1_U_OSN_KOMP_RPN) == 0)
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage >= (setpoint_rpn_compensaciji + pivshyryna_zony))) << 7;
   else
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage >= (setpoint_rpn_compensaciji + pivshyryna_zony) * KOEF_POVERNENNJA_U_DOWN / DILNYK_KOEF_POVERNENNJA_U)) << 7;
-  p_active_functions[RANG_PO1_U_OSN_KOMP_RPN >> 5] |= (signal_tmp << (RANG_PO1_U_OSN_KOMP_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO1_U_OSN_KOMP_RPN, signal_tmp);
 
   //Блокування струмової компенсації
   logic_RPN_0 |= (_CHECK_SET_BIT(p_active_functions, RANG_BLOCK_STRUM_KOMP_RPN) != 0) << 8;
@@ -1387,7 +1397,7 @@ inline void RPN_handler(unsigned int triple_wound, unsigned int number_main_cana
     logic_RPN_0 |= (signal_tmp = (second_faze_voltage >= current_settings_prt.setpoint_rpn_dod[number_group_stp])) << 13;
   else
     logic_RPN_0 |= (signal_tmp = (second_faze_voltage >= current_settings_prt.setpoint_rpn_dod[number_group_stp] * KOEF_POVERNENNJA_U_DOWN / DILNYK_KOEF_POVERNENNJA_U)) << 13;
-  p_active_functions[RANG_PO1_U_VSPOM_RPN >> 5] |= (signal_tmp << (RANG_PO1_U_VSPOM_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO1_U_VSPOM_RPN, signal_tmp);
 
   _AND2_INVERTOR(logic_RPN_0, 12, logic_RPN_0, 13, logic_RPN_0, 14);
 
@@ -1398,31 +1408,31 @@ inline void RPN_handler(unsigned int triple_wound, unsigned int number_main_cana
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage <= (setpoint_rpn_osn - pivshyryna_zony))) << 17;
   else
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage <= (setpoint_rpn_osn - pivshyryna_zony) * KOEF_POVERNENNJA_U_UP / DILNYK_KOEF_POVERNENNJA_U)) << 17;
-  p_active_functions[RANG_PO2_U_OSN_RPN >> 5] |= (signal_tmp << (RANG_PO2_U_OSN_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO2_U_OSN_RPN, signal_tmp);
 
   if (_CHECK_SET_BIT(active_functions, RANG_PO2_U_OSN_KOMP_RPN) == 0)
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage <= (setpoint_rpn_compensaciji - pivshyryna_zony))) << 18;
   else
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage <= (setpoint_rpn_compensaciji - pivshyryna_zony) * KOEF_POVERNENNJA_U_UP / DILNYK_KOEF_POVERNENNJA_U)) << 18;
-  p_active_functions[RANG_PO2_U_OSN_KOMP_RPN >> 5] |= (signal_tmp << (RANG_PO2_U_OSN_KOMP_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO2_U_OSN_KOMP_RPN, signal_tmp);
 
   _MULTIPLEXER(1, _GET_STATE(logic_RPN_0, 11), logic_RPN_0, 6, logic_RPN_0, 7, logic_RPN_0, 19);
-  p_active_functions[RANG_VYJCHE_ZONY_RPN >> 5] |= (_GET_STATE(logic_RPN_0, 19) << (RANG_VYJCHE_ZONY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_VYJCHE_ZONY_RPN, _GET_STATE(logic_RPN_0, 19));
 
   _MULTIPLEXER(1, _GET_STATE(logic_RPN_0, 11), logic_RPN_0, 17, logic_RPN_0, 18, logic_RPN_0, 20);
-  p_active_functions[RANG_NYJCHE_ZONY_RPN >> 5] |= (_GET_STATE(logic_RPN_0, 20) << (RANG_NYJCHE_ZONY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_NYJCHE_ZONY_RPN, _GET_STATE(logic_RPN_0, 20));
 
   if (_CHECK_SET_BIT(active_functions, RANG_PO3_U_OSN_RPN) == 0)
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage > V_1_15_U_nom)) << 23;
   else
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage > V_1_15_U_nom * KOEF_POVERNENNJA_U_DOWN / DILNYK_KOEF_POVERNENNJA_U)) << 23;
-  p_active_functions[RANG_PO3_U_OSN_RPN >> 5] |= (signal_tmp << (RANG_PO3_U_OSN_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO3_U_OSN_RPN, signal_tmp);
 
   if (_CHECK_SET_BIT(active_functions, RANG_PO3_U_VSPOM_RPN) == 0)
     logic_RPN_1 |= (signal_tmp = (second_faze_voltage > V_1_15_U_nom)) << 1;
   else
     logic_RPN_1 |= (signal_tmp = (second_faze_voltage > V_1_15_U_nom * KOEF_POVERNENNJA_U_DOWN / DILNYK_KOEF_POVERNENNJA_U)) << 1;
-  p_active_functions[RANG_PO3_U_VSPOM_RPN >> 5] |= (signal_tmp << (RANG_PO3_U_VSPOM_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO3_U_VSPOM_RPN, signal_tmp);
 
   _OR2_INVERTOR(logic_RPN_0, 23, logic_RPN_1, 1, logic_RPN_0, 24);
 
@@ -1430,7 +1440,7 @@ inline void RPN_handler(unsigned int triple_wound, unsigned int number_main_cana
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage < V_0_80_U_nom)) << 25;
   else
     logic_RPN_0 |= (signal_tmp = (base_faze_voltage < V_0_80_U_nom * KOEF_POVERNENNJA_U_UP / DILNYK_KOEF_POVERNENNJA_U)) << 25;
-  p_active_functions[RANG_PO4_U_OSN_RPN >> 5] |= (signal_tmp << (RANG_PO4_U_OSN_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PO4_U_OSN_RPN, signal_tmp);
   _INVERTOR(logic_RPN_0, 25, logic_RPN_0, 29);
 
   //Перемикання РПН
@@ -1440,7 +1450,7 @@ inline void RPN_handler(unsigned int triple_wound, unsigned int number_main_cana
   _OR2_INVERTOR(exchange_RPN_0, 6, logic_RPN_1, 8, logic_RPN_1, 9);
 
   _TIMER_T_0(INDEX_TIMER_RPN_PEREKL, current_settings_prt.timeout_rpn_perekl[number_group_stp], logic_RPN_1, 8, logic_RPN_1, 14);
-  p_active_functions[RANG_ZASTRJAVANNJA_RPN >> 5] |= (_GET_STATE(logic_RPN_1, 14) << (RANG_ZASTRJAVANNJA_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_ZASTRJAVANNJA_RPN, _GET_STATE(logic_RPN_1, 14));
 
   //"Блок. Прибавить от Umax1"
   logic_RPN_1 |= (_CHECK_SET_BIT(p_active_functions, RANG_BLOCK_PRYBAVYTY_VID_UMAX1) != 0) << 12;
@@ -1613,43 +1623,43 @@ inline void RPN_handler(unsigned int triple_wound, unsigned int number_main_cana
   /*
   Яещо ми вийши з циклу, то (previous_state_output_trigger_for_defect_rpn = _GET_STATE(trigger_RPN_0, 2))
   */
-  p_active_functions[RANG_NESPRAVNIST_RPN >> 5] |= (previous_state_output_trigger_for_defect_rpn << (RANG_NESPRAVNIST_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_NESPRAVNIST_RPN, (previous_state_output_trigger_for_defect_rpn & 0x1));
 
   //"Дозвіл Знизити"
-  p_active_functions[RANG_DOZVIL_UBAVYTY_RPN >> 5] |= (_GET_STATE(logic_RPN_0, 21) << (RANG_DOZVIL_UBAVYTY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_DOZVIL_UBAVYTY_RPN, _GET_STATE(logic_RPN_0, 21));
   //"Дозвіл авт.Знизити"
-  p_active_functions[RANG_DOZVIL_AVTO_UBAVYTY_RPN >> 5] |= (_GET_STATE(logic_RPN_2, 20) << (RANG_DOZVIL_AVTO_UBAVYTY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_DOZVIL_AVTO_UBAVYTY_RPN, _GET_STATE(logic_RPN_2, 20));
   //"Знизити Т"
-  p_active_functions[RANG_UBAVYTY_T_RPN >> 5] |= (_GET_STATE(trigger_RPN_0, 6) << (RANG_UBAVYTY_T_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_UBAVYTY_T_RPN, _GET_STATE(trigger_RPN_0, 6));
   //"Знизити ДИ"
-  p_active_functions[RANG_UBAVYTY_DI_RPN >> 5] |= (_GET_STATE(trigger_RPN_0, 8) << (RANG_UBAVYTY_DI_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_UBAVYTY_DI_RPN, _GET_STATE(trigger_RPN_0, 8));
   //"ПО Знизити"
-  p_active_functions[RANG_UBAVYTY_1_RPN >> 5] |= (_GET_STATE(logic_RPN_0, 30) << (RANG_UBAVYTY_1_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_UBAVYTY_1_RPN, _GET_STATE(logic_RPN_0, 30));
 
   //"Дозвіл Підвищити"
-  p_active_functions[RANG_DOZVIL_PRYBAVYTY_RPN >> 5] |= (_GET_STATE(logic_RPN_0, 22) << (RANG_DOZVIL_PRYBAVYTY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_DOZVIL_PRYBAVYTY_RPN, _GET_STATE(logic_RPN_0, 22));
   //"Дозвіл авт.Підвищити"
-  p_active_functions[RANG_DOZVIL_AVTO_PRYBAVYTY_RPN >> 5] |= (_GET_STATE(logic_RPN_2, 21) << (RANG_DOZVIL_AVTO_PRYBAVYTY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_DOZVIL_AVTO_PRYBAVYTY_RPN, _GET_STATE(logic_RPN_2, 21));
   //"Підвищити Т"
-  p_active_functions[RANG_PRYBAVYTY_T_RPN >> 5] |= (_GET_STATE(trigger_RPN_0, 5) << (RANG_PRYBAVYTY_T_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PRYBAVYTY_T_RPN, _GET_STATE(trigger_RPN_0, 5));
   //"Підвищити ДИ"
-  p_active_functions[RANG_PRYBAVYTY_DI_RPN >> 5] |= (_GET_STATE(trigger_RPN_0, 7) << (RANG_PRYBAVYTY_DI_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PRYBAVYTY_DI_RPN, _GET_STATE(trigger_RPN_0, 7));
   //"ПО Підвищити"
-  p_active_functions[RANG_PRYBAVYTY_1_RPN >> 5] |= (_GET_STATE(logic_RPN_0, 31) << (RANG_PRYBAVYTY_1_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PRYBAVYTY_1_RPN, _GET_STATE(logic_RPN_0, 31));
 
   //"N пер. = N пер.уст."
-  p_active_functions[RANG_N_PER_RIVNE_N_PER_USTAVKY_RPN >> 5] |= (_GET_STATE(trigger_RPN_0, 9) << (RANG_N_PER_RIVNE_N_PER_USTAVKY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_N_PER_RIVNE_N_PER_USTAVKY_RPN, _GET_STATE(trigger_RPN_0, 9));
 
   //"Привід не пішов"
-  p_active_functions[RANG_PRYVID_NE_PISHOV_RPN >> 5] |= (_GET_STATE(trigger_RPN_0, 4) << (RANG_PRYVID_NE_PISHOV_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PRYVID_NE_PISHOV_RPN, _GET_STATE(trigger_RPN_0, 4));
 
   //Знизити
   _OR2(logic_RPN_1, 6, trigger_RPN_0, 3, logic_RPN_2, 5);
-  p_active_functions[RANG_UBAVYTY_RPN >> 5] |= (_GET_STATE(logic_RPN_2, 5) << (RANG_UBAVYTY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_UBAVYTY_RPN, _GET_STATE(logic_RPN_2, 5));
 
   //Підвищити
   _OR2(trigger_RPN_0, 1, logic_RPN_1, 28, logic_RPN_2, 6);
-  p_active_functions[RANG_PRYBAVYTY_RPN >> 5] |= (_GET_STATE(logic_RPN_2, 6) << (RANG_PRYBAVYTY_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PRYBAVYTY_RPN, _GET_STATE(logic_RPN_2, 6));
   /*******************************/
 
   /*******************************/
@@ -1774,7 +1784,8 @@ inline void up_handler(unsigned int *p_active_functions, unsigned int number_gro
 
 /*****************************************************/
 // ТМ
-/*****************************************************/
+/***************************************************/ /**/
+//#pragma optimize = none
 inline void TM_handler(unsigned int *p_active_functions)
 {
   //Імпульсний
@@ -1806,7 +1817,7 @@ inline void TM_handler(unsigned int *p_active_functions)
   //ТМ
   _OR2(logic_TM_0, 0, logic_TM_0, 1, logic_TM_0, 2);
   _INVERTOR(logic_TM_0, 2, logic_TM_0, 3);
-  p_active_functions[RANG_TM_MODE_RPN >> 5] |= (_GET_STATE(logic_TM_0, 2) << (RANG_TM_MODE_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_TM_MODE_RPN, _GET_STATE(logic_TM_0, 2));
 
   logic_TM_0 |= (_CHECK_SET_BIT(p_active_functions, RANG_REMOTE_MODE_FROM_UPPER_LEVEL_RPN) != 0) << 4;
   _INVERTOR(logic_TM_0, 4, logic_TM_0, 5);
@@ -1833,8 +1844,8 @@ inline void TM_handler(unsigned int *p_active_functions)
   _OR2(trigger_TM_0, 1, trigger_TM_0, 3, logic_TM_0, 29);
   _AND2(logic_TM_0, 28, exchange_RPN_0, 9, exchange_RPN_0, 4);
   _AND2(logic_TM_0, 29, exchange_RPN_0, 9, exchange_RPN_0, 5);
-  p_active_functions[RANG_REMOTE_MODE_RPN >> 5] |= (_GET_STATE(exchange_RPN_0, 4) << (RANG_REMOTE_MODE_RPN & 0x1f));
-  p_active_functions[RANG_AUTO_MODE_RPN >> 5] |= (_GET_STATE(exchange_RPN_0, 5) << (RANG_AUTO_MODE_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_REMOTE_MODE_RPN, _GET_STATE(exchange_RPN_0, 4));
+  update_bit(p_active_functions, RANG_AUTO_MODE_RPN, _GET_STATE(exchange_RPN_0, 5));
 
   //Знизити від ВР
   logic_TM_0 |= (_CHECK_SET_BIT(p_active_functions, RANG_UBAVYTY_FROM_UPPER_LEVEL_RPN) != 0) << 16;
@@ -1863,11 +1874,11 @@ inline void TM_handler(unsigned int *p_active_functions)
   */
   _INVERTOR(exchange_RPN_0, 2, logic_TM_0, 26);
   _AND2(logic_TM_0, 24, logic_TM_0, 26, exchange_RPN_0, 1);
-  p_active_functions[RANG_UBAVYTY_R_RPN >> 5] |= (_GET_STATE(exchange_RPN_0, 1) << (RANG_UBAVYTY_R_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_UBAVYTY_R_RPN, _GET_STATE(exchange_RPN_0, 1));
 
   _INVERTOR(exchange_RPN_0, 1, logic_TM_0, 27);
   _AND2(logic_TM_0, 25, logic_TM_0, 27, exchange_RPN_0, 2);
-  p_active_functions[RANG_PRYBAVYTY_R_RPN >> 5] |= (_GET_STATE(exchange_RPN_0, 2) << (RANG_PRYBAVYTY_R_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_PRYBAVYTY_R_RPN, _GET_STATE(exchange_RPN_0, 2));
   /*******************************/
 }
 /*****************************************************/
@@ -1890,7 +1901,7 @@ inline void Reset_Defect_RPN_handler(unsigned int *p_active_functions)
   _INVERTOR(logic_Reset_Defect_RPN_0, 1, logic_Reset_Defect_RPN_0, 2);
   //Блокування РПН
   _OR2(logic_Reset_Defect_RPN_0, 4, logic_Reset_Defect_RPN_0, 2, exchange_RPN_0, 7);
-  p_active_functions[RANG_BLOCKUVANNJA_RPN >> 5] |= (_GET_STATE(exchange_RPN_0, 7) << (RANG_BLOCKUVANNJA_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_BLOCKUVANNJA_RPN, _GET_STATE(exchange_RPN_0, 7));
 
   //Скидання блокування РПН
   logic_Reset_Defect_RPN_0 |= (_CHECK_SET_BIT(p_active_functions, RANG_CLEAR_BLK_RPN) != 0) << 5;
@@ -1901,7 +1912,7 @@ inline void Reset_Defect_RPN_handler(unsigned int *p_active_functions)
 
   _OR3(exchange_RPN_0, 7, logic_Reset_Defect_RPN_0, 5, logic_Reset_Defect_RPN_0, 6, exchange_RPN_0, 0);
   _OR2(exchange_RPN_0, 6, exchange_RPN_0, 0, exchange_RPN_0, 8);
-  p_active_functions[RANG_RESET_DEFECT_RPN >> 5] |= (_GET_STATE(exchange_RPN_0, 0) << (RANG_RESET_DEFECT_RPN & 0x1f));
+  update_bit(p_active_functions, RANG_RESET_DEFECT_RPN, _GET_STATE(exchange_RPN_0, 0));
 }
 /*****************************************************/
 
@@ -4161,7 +4172,7 @@ inline void analog_registrator(unsigned int *carrent_active_functions, unsigned 
 /*****************************************************/
 //Функція захистів з якої здійснюються всі інші операції
 /*****************************************************/
-//#pragma optimize=none
+//#pragma optimize = none
 inline void main_protection(void)
 {
 #if (((MODYFIKACIA_VERSII_PZ / 10) & 0x1) != 0)

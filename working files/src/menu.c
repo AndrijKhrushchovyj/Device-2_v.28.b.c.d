@@ -8596,7 +8596,7 @@ void main_manu_function(void)
 
                 if (current_ekran.edition == 2)
                   make_ekran_ask_rewrite();
-                else if (current_ekran.edition == 3)
+                else if ((current_ekran.edition >= 3) && (current_ekran.edition <= 4))
                 {
                   static unsigned char const information_about_error1[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
                     {
@@ -8604,8 +8604,18 @@ void main_manu_function(void)
                       " Вих.за діапазон",
                       "  Out of Limits ",
                       "Вых.за диапазон "};
+                  const unsigned char information_about_error3[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
+                    {
+                      "  Неверный шаг  ",
+                      "  Невірний крок ",
+                      "   Wrong step   ",
+                      " Неверный шаг   "};
 
-                  static unsigned char const(*point_to_information_about_error)[MAX_COL_LCD] = information_about_error1;
+                  unsigned char const(*point_to_information_about_error)[MAX_COL_LCD] = information_about_error1;
+                  if (current_ekran.edition == 4)
+                  {
+                    point_to_information_about_error = information_about_error3;
+                  }
                   make_ekran_about_error(point_to_information_about_error);
                 }
                 else
@@ -12916,9 +12926,18 @@ void main_manu_function(void)
                                                                       NUMBER_UP_SIGNAL_FOR_RANG_SMALL,
                                                                       NUMBER_EL_SIGNAL_FOR_RANG_SMALL);
 
-                    //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
-                    if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                    if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_INPUT_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_INPUT_1 + NUMBER_INPUTS - 1)))
                     {
+                      //Дискретні входи
+                      if (_CHECK_SET_BIT(binary_input_signals, current_ekran.index_position) == 0)
+                      {
+                        found_new_index = 0;
+                        current_ekran.index_position++;
+                      }
+                    }
+                    else if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                    {
+                      //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
                       uint32_t mode = (current_settings.buttons_mode >> (current_ekran.current_level - EKRAN_RANGUVANNJA_BUTTON_1)) & 0x1;
                       if (_CHECK_SET_BIT(buttons_mode[mode], current_ekran.index_position) == 0)
                       {
@@ -14780,9 +14799,18 @@ void main_manu_function(void)
                                                                         NUMBER_UP_SIGNAL_FOR_RANG_SMALL,
                                                                         NUMBER_EL_SIGNAL_FOR_RANG_SMALL);
 
-                      //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
-                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_INPUT_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_INPUT_1 + NUMBER_INPUTS - 1)))
                       {
+                        //Дискретні входи
+                        if (_CHECK_SET_BIT(binary_input_signals, current_ekran.index_position) == 0)
+                        {
+                          found_new_index = 0;
+                          current_ekran.index_position--;
+                        }
+                      }
+                      else if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      {
+                        //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
                         uint32_t mode = (current_settings.buttons_mode >> (current_ekran.current_level - EKRAN_RANGUVANNJA_BUTTON_1)) & 0x1;
                         if (_CHECK_SET_BIT(buttons_mode[mode], current_ekran.index_position) == 0)
                         {
@@ -15457,9 +15485,18 @@ void main_manu_function(void)
                                                                         NUMBER_UP_SIGNAL_FOR_RANG_SMALL,
                                                                         NUMBER_EL_SIGNAL_FOR_RANG_SMALL);
 
-                      //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
-                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_INPUT_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_INPUT_1 + NUMBER_INPUTS - 1)))
                       {
+                        //Дискретні входи
+                        if (_CHECK_SET_BIT(binary_input_signals, current_ekran.index_position) == 0)
+                        {
+                          found_new_index = 0;
+                          current_ekran.index_position++;
+                        }
+                      }
+                      else if ((current_ekran.current_level >= EKRAN_RANGUVANNJA_BUTTON_1) && (current_ekran.current_level <= (EKRAN_RANGUVANNJA_BUTTON_1 + NUMBER_DEFINED_BUTTONS - 1)))
+                      {
+                        //Перевіряємо режим рооботи функціональної кнопки (якщо іде редагування ФК)
                         uint32_t mode = (current_settings.buttons_mode >> (current_ekran.current_level - EKRAN_RANGUVANNJA_BUTTON_1)) & 0x1;
                         if (_CHECK_SET_BIT(buttons_mode[mode], current_ekran.index_position) == 0)
                         {
