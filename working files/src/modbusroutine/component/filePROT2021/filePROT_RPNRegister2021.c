@@ -11,6 +11,7 @@ int postFileRPNRegister21(int recordNumber, int recordLen, unsigned short *dataP
 
 int privateRPNSelUstRecordNumber(int recordNumber)
 {
+  if(recordNumber == 5) return 1;
   if(recordNumber >= 7 && recordNumber <= 14) return 1;
   if(recordNumber >= 20 && recordNumber <= 23) return 1;
 

@@ -181,6 +181,11 @@ int ustFunc000for2021(int fileRecordNumber, int registerNumber, int *multer, int
       break;
 ////TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-TRANS-
 ////RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+RPN+
+    case (FILENUMBER(FILEPERIF_RPNREGISTER2021)+RECORDNUMBER(5)):
+      (*multer) = 100;
+      (*editValue) = (uint32_t*)&edition_settings.setpoint_rpn_osn[grupa_ustavok];
+      if(regUst<SETPOINT_RPN_OSN_MIN/100 || regUst>SETPOINT_RPN_OSN_MAX/100) diapazon=0;
+      break;
     case (FILENUMBER(FILEPERIF_RPNREGISTER2021)+RECORDNUMBER(7)):
       (*multer) = 1;
       (*editValue) = (uint32_t*)&edition_settings.setpoint_rpn_zony[grupa_ustavok];

@@ -43,7 +43,7 @@ int getKEYSmallModbusRegister(int adrReg) {
   //получить содержимое регистра
   if(privateKEYSmallGetReg2(adrReg)==MARKER_OUTPERIMETR) return MARKER_OUTPERIMETR;
 
-  int tmp   = 0;//state_FK & ((1<<NUMBER_DEFINED_BUTTONS)-1);
+  int tmp   = fix_active_buttons & ((1<<NUMBER_DEFINED_BUTTONS)-1);
 
   switch(adrReg-BEGIN_ADR_REGISTER)
   {
@@ -57,7 +57,7 @@ int getKEYSmallModbusBit(int adrBit) {
   //получить содержимое bit
   if(privateKEYSmallGetBit2(adrBit)==MARKER_OUTPERIMETR) return MARKER_OUTPERIMETR;
 
-  int tmp   = 0;//state_FK & ((1<<NUMBER_DEFINED_BUTTONS)-1);
+  int tmp   = fix_active_buttons & ((1<<NUMBER_DEFINED_BUTTONS)-1);
 
   int offset = adrBit-BEGIN_ADR_BIT;
   switch(offset/16)
