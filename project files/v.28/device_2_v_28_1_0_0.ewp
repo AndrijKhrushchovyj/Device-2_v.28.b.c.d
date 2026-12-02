@@ -70,7 +70,7 @@
                 </option>
                 <option>
                     <name>OGLastSavedByProductVersion</name>
-                    <state>9.70.4.21192</state>
+                    <state>9.70.1.13552</state>
                 </option>
                 <option>
                     <name>OGChipSelectEditMenu</name>
@@ -5701,7 +5701,7 @@
             <group>
                 <name>interfaces</name>
                 <group>
-                    <name>modbusroutne</name>
+                    <name>modbusroutine</name>
                     <group>
                         <name>component</name>
                         <group>
@@ -5746,15 +5746,6 @@
                                 <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_ELXORRegister2021.c</name>
                             </file>
                             <file>
-                                <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_IECGOOSERegister2021.c</name>
-                            </file>
-                            <file>
-                                <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_IECLANRegister2021.c</name>
-                            </file>
-                            <file>
-                                <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_IECMMSRegister2021.c</name>
-                            </file>
-                            <file>
                                 <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_PKV1Register2021.c</name>
                             </file>
                             <file>
@@ -5765,9 +5756,6 @@
                             </file>
                             <file>
                                 <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_PKV4Register2021.c</name>
-                            </file>
-                            <file>
-                                <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_PKV5Register2021.c</name>
                             </file>
                             <file>
                                 <name>$PROJ_DIR$\..\..\working files\src\modbusroutine\component\filePERIF2021\filePERIF_PKV6Register2021.c</name>
