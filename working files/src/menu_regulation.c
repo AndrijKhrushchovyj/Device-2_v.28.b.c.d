@@ -112,9 +112,15 @@ void make_ekran_regulation(void)
     max_number_events++;
   if (_CHECK_SET_BIT(digital_signals, RANG_N_PER_RIVNE_N_PER_USTAVKY_RPN) != 0)
     max_number_events++;
-  if (_CHECK_SET_BIT(digital_signals, RANG_1_POLOGENNJA_RPN) != 0)
+  if (
+    (_CHECK_SET_BIT(digital_signals, RANG_1_POLOGENNJA_RPN) != 0) ||
+    (((current_settings.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_BLCK_DP)) != 0) &&
+     (_CHECK_SET_BIT(digital_signals, RANG_DETECT_n_EQUAL_1) != 0)))
     max_number_events++;
-  if (_CHECK_SET_BIT(digital_signals, RANG_N_POLOGENNJA_RPN) != 0)
+  if (
+    (_CHECK_SET_BIT(digital_signals, RANG_N_POLOGENNJA_RPN) != 0) ||
+    (((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_BLCK_DP)) != 0) &&
+     (_CHECK_SET_BIT(digital_signals, RANG_DETECT_n_EQUAL_N) != 0)))
     max_number_events++;
   if (_CHECK_SET_BIT(digital_signals, RANG_MRZS_OR_LOCAL_MODE_RPN) == 0)
     max_number_events++;
@@ -183,6 +189,21 @@ void make_ekran_regulation(void)
   Íàñòóïí³ ğÿäêè
   *****/
   unsigned int current_event = 0;
+
+  //"Áëîê.Çí. ÂÏ"
+  const unsigned char information_block_dec[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
+    {
+      " Áëîê.Óáàâèòü ÎÏ",
+      "   Áëîê.Çí.ÂÏ   ",
+      " Disabling Lower",
+      " Áëîê.Óáàâèòü ÎÏ"};
+  //"Áëîê.Ï³äâ.ÂÏ"
+  const unsigned char information_block_inc[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
+    {
+      "  Áëîê.Ïğèá.ÎÏ  ",
+      "  Áëîê.Ï³äâ.ÂÏ  ",
+      " Disabling Raise",
+      "  Áëîê.Ïğèá.ÎÏ  "};
 
   /*****
   Ïğîöåñ ğåãóëşâàííÿ àáî ğåæèì ğîáîòè
@@ -535,37 +556,29 @@ void make_ekran_regulation(void)
     }
     current_event++;
   }
-  if (_CHECK_SET_BIT(digital_signals, RANG_1_POLOGENNJA_RPN) != 0)
+  if (
+    (_CHECK_SET_BIT(digital_signals, RANG_1_POLOGENNJA_RPN) != 0) ||
+    (((current_settings.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_BLCK_DP)) != 0) &&
+     (_CHECK_SET_BIT(digital_signals, RANG_DETECT_n_EQUAL_1) != 0)))
   {
     if ((current_event >= min_index) && (current_event <= max_index))
     {
-      //"Çàáîğîíà Çíèçèòè"
-      const unsigned char information[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
-        {
-          " Çàïğåò Óáàâèòü ",
-          "  Çàá.Çíèçèòè   ",
-          " Disabling Lower",
-          " Çàïğåò Óáàâèòü "};
       for (unsigned int i = 0; i < MAX_COL_LCD; i++)
-        working_ekran[index_of_ekran][i] = information[index_language][i];
+        working_ekran[index_of_ekran][i] = ((current_settings.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_SELECT_SWITCH)) == 0) ? information_block_dec[index_language][i] : information_block_inc[index_language][i];
 
       index_of_ekran++;
     }
     current_event++;
   }
-  if (_CHECK_SET_BIT(digital_signals, RANG_N_POLOGENNJA_RPN) != 0)
+  if (
+    (_CHECK_SET_BIT(digital_signals, RANG_N_POLOGENNJA_RPN) != 0) ||
+    (((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_BLCK_DP)) != 0) &&
+     (_CHECK_SET_BIT(digital_signals, RANG_DETECT_n_EQUAL_N) != 0)))
   {
     if ((current_event >= min_index) && (current_event <= max_index))
     {
-      //"Çàáîğîíà Ï³äâèùèòè"
-      const unsigned char information[MAX_NAMBER_LANGUAGE][MAX_COL_LCD] =
-        {
-          "Çàïğåò Ïğèáàâèòü",
-          " Çàá.Ï³äâèùèòè  ",
-          " Disabling Raise",
-          "Çàïğåò Ïğèáàâèòü"};
       for (unsigned int i = 0; i < MAX_COL_LCD; i++)
-        working_ekran[index_of_ekran][i] = information[index_language][i];
+        working_ekran[index_of_ekran][i] = ((current_settings.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_SELECT_SWITCH)) == 0) ? information_block_inc[index_language][i] : information_block_dec[index_language][i];
 
       index_of_ekran++;
     }
