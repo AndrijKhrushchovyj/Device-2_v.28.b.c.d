@@ -14,7 +14,8 @@ size_t head_queue_dr = 0;
 /*****************************************************/
 //Функція оновлення біту стану сигналу
 /*****************************************************/
-inline static void update_bit(unsigned int *const array, size_t const number_bit, bool const state)
+inline static void
+update_bit(unsigned int *const array, size_t const number_bit, bool const state)
 {
   _CLEAR_BIT(array, number_bit);
   array[number_bit >> 5] |= (state << (number_bit & 0x1f));
@@ -2438,7 +2439,7 @@ inline void end_monitoring_min_max_measurement(unsigned char **const arr_identif
 /*****************************************************/
 //Початок моніторингу максимальну напругу основного каналу
 /*****************************************************/
-inline void start_monitoring_max_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions)
+inline void start_monitoring_max_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = *p_next_free_array;
   if (
@@ -2476,7 +2477,7 @@ inline void start_monitoring_max_U_base(unsigned int const time_tmp, unsigned ch
 
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
     buffer = serialization_uint_uchar(&control_for_dr, buffer, 0);
 
     //Фіксуємо час з моменту початку аварійного запису
@@ -2510,7 +2511,7 @@ inline void start_monitoring_max_U_base(unsigned int const time_tmp, unsigned ch
 /*****************************************************/
 //Продовження моніторингу максимальну напругу основного каналу
 /*****************************************************/
-inline void continue_monitoring_max_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions)
+inline void continue_monitoring_max_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = arr_identifiers[IDENTIFIER_BIT_ARRAY_MAX_U_BASE - 1];
   if (
@@ -2519,7 +2520,7 @@ inline void continue_monitoring_max_U_base(unsigned int const time_tmp, unsigned
   {
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
 
     unsigned int temp_U_base;
     if ((bit_0 != 0) && (bit_1 != 0))
@@ -2570,7 +2571,7 @@ inline void continue_monitoring_max_U_base(unsigned int const time_tmp, unsigned
 /*****************************************************/
 //Початок моніторингу максимальну напругу допоміжного каналу
 /*****************************************************/
-inline void start_monitoring_max_U_second(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions)
+inline void start_monitoring_max_U_second(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = *p_next_free_array;
   if (
@@ -2608,7 +2609,7 @@ inline void start_monitoring_max_U_second(unsigned int const time_tmp, unsigned 
 
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
     buffer = serialization_uint_uchar(&control_for_dr, buffer, 0);
 
     //Фіксуємо час з моменту початку аварійного запису
@@ -2642,7 +2643,7 @@ inline void start_monitoring_max_U_second(unsigned int const time_tmp, unsigned 
 /*****************************************************/
 //Продовження моніторингу максимальну напругу допоміжного каналу
 /*****************************************************/
-inline void continue_monitoring_max_U_second(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions)
+inline void continue_monitoring_max_U_second(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = arr_identifiers[IDENTIFIER_BIT_ARRAY_MAX_U_SECOND - 1];
   if (
@@ -2651,7 +2652,7 @@ inline void continue_monitoring_max_U_second(unsigned int const time_tmp, unsign
   {
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
 
     unsigned int temp_U_second;
     if ((bit_0 != 0) && (bit_1 != 0))
@@ -2702,7 +2703,7 @@ inline void continue_monitoring_max_U_second(unsigned int const time_tmp, unsign
 /*****************************************************/
 //Початок моніторингу мінімальну напругу основного каналу
 /*****************************************************/
-inline void start_monitoring_min_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions)
+inline void start_monitoring_min_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = *p_next_free_array;
   if (
@@ -2740,7 +2741,7 @@ inline void start_monitoring_min_U_base(unsigned int const time_tmp, unsigned ch
 
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
     buffer = serialization_uint_uchar(&control_for_dr, buffer, 0);
 
     //Фіксуємо час з моменту початку аварійного запису
@@ -2774,7 +2775,7 @@ inline void start_monitoring_min_U_base(unsigned int const time_tmp, unsigned ch
 /*****************************************************/
 //Продовження моніторингу максиммінімальнульну напругу основного каналу
 /*****************************************************/
-inline void continue_monitoring_min_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions)
+inline void continue_monitoring_min_U_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = arr_identifiers[IDENTIFIER_BIT_ARRAY_MIN_U_BASE - 1];
   if (
@@ -2783,7 +2784,7 @@ inline void continue_monitoring_min_U_base(unsigned int const time_tmp, unsigned
   {
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
 
     unsigned int temp_U_base;
     if ((bit_0 != 0) && (bit_1 != 0))
@@ -2834,7 +2835,7 @@ inline void continue_monitoring_min_U_base(unsigned int const time_tmp, unsigned
 /*****************************************************/
 //Початок моніторингу максимальний струм основного каналу
 /*****************************************************/
-inline void start_monitoring_max_I_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions)
+inline void start_monitoring_max_I_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned char **const p_next_free_array, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = *p_next_free_array;
   if (
@@ -2872,7 +2873,7 @@ inline void start_monitoring_max_I_base(unsigned int const time_tmp, unsigned ch
 
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
     buffer = serialization_uint_uchar(&control_for_dr, buffer, 0);
 
     //Фіксуємо час з моменту початку аварійного запису
@@ -2906,7 +2907,7 @@ inline void start_monitoring_max_I_base(unsigned int const time_tmp, unsigned ch
 /*****************************************************/
 //Продовження моніторингу максимальний струм основного каналу
 /*****************************************************/
-inline void continue_monitoring_max_I_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions)
+inline void continue_monitoring_max_I_base(unsigned int const time_tmp, unsigned char *const buffer_for_save_dr_record, unsigned char **const arr_identifiers, unsigned int *const carrent_active_functions, unsigned int const number_main_canal)
 {
   unsigned char *buffer = arr_identifiers[IDENTIFIER_BIT_ARRAY_MAX_I_BASE - 1];
   if (
@@ -2915,7 +2916,7 @@ inline void continue_monitoring_max_I_base(unsigned int const time_tmp, unsigned
   {
     unsigned int control_for_dr, bit_0, bit_1;
     control_for_dr = (bit_0 = ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) != 0)) << 0;
-    control_for_dr |= (bit_1 = (_CHECK_SET_BIT(carrent_active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0)) << 1;
+    control_for_dr |= (bit_1 = (number_main_canal != 2)) << 1;
 
     unsigned int temp_I_base;
     if ((bit_0 != 0) && (bit_1 != 0))
@@ -3021,7 +3022,7 @@ long tstBrrFooSelector = 0; //змінна для тестів і перевірок
 /*****************************************************/
 //Функція обробки логіки дискретного реєстратора
 /*****************************************************/
-inline void digital_registrator(unsigned int *carrent_active_functions, unsigned int number_main_canal)
+inline void digital_registrator(unsigned int *carrent_active_functions, unsigned int const number_main_canal)
 {
 
   /***
@@ -3430,28 +3431,28 @@ inline void digital_registrator(unsigned int *carrent_active_functions, unsigned
             COMPARE_NOT_ZERO_OR(comp, carrent_active_functions, monitoring_max_U_base_signals, N_BIG)
             if (comp)
             {
-              start_monitoring_max_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+              start_monitoring_max_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
             }
 
             //Перевіряємо чи стоїть умова моніторити максимальну напругу допоміжного каналу
             COMPARE_NOT_ZERO_OR(comp, carrent_active_functions, monitoring_max_U_second_signals, N_BIG)
             if (comp)
             {
-              start_monitoring_max_U_second(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+              start_monitoring_max_U_second(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
             }
 
-            //Перевіряємо чи стоїть умова моніторити мsysvfkmye напругу основного каналу
+            //Перевіряємо чи стоїть умова моніторити мінімальну напругу основного каналу
             COMPARE_NOT_ZERO_OR(comp, carrent_active_functions, monitoring_min_U_base_signals, N_BIG)
             if (comp)
             {
-              start_monitoring_min_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+              start_monitoring_min_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
             }
 
             //Перевіряємо чи стоїть умова моніторити максимальний струм основного каналу
             COMPARE_NOT_ZERO_OR(comp, carrent_active_functions, monitoring_max_I_base_signals, N_BIG)
             if (comp)
             {
-              start_monitoring_max_I_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+              start_monitoring_max_I_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
             }
           }
           else
@@ -3492,9 +3493,9 @@ inline void digital_registrator(unsigned int *carrent_active_functions, unsigned
         if (comp)
         {
           if (arr_identifiers[IDENTIFIER_BIT_ARRAY_MAX_U_BASE - 1] != NULL)
-            continue_monitoring_max_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions);
+            continue_monitoring_max_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions, number_main_canal);
           else
-            start_monitoring_max_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+            start_monitoring_max_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
         }
         else
         {
@@ -3507,9 +3508,9 @@ inline void digital_registrator(unsigned int *carrent_active_functions, unsigned
         if (comp)
         {
           if (arr_identifiers[IDENTIFIER_BIT_ARRAY_MAX_U_SECOND - 1] != NULL)
-            continue_monitoring_max_U_second(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions);
+            continue_monitoring_max_U_second(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions, number_main_canal);
           else
-            start_monitoring_max_U_second(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+            start_monitoring_max_U_second(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
         }
         else
         {
@@ -3522,9 +3523,9 @@ inline void digital_registrator(unsigned int *carrent_active_functions, unsigned
         if (comp)
         {
           if (arr_identifiers[IDENTIFIER_BIT_ARRAY_MIN_U_BASE - 1] != NULL)
-            continue_monitoring_min_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions);
+            continue_monitoring_min_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions, number_main_canal);
           else
-            start_monitoring_min_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+            start_monitoring_min_U_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
         }
         else
         {
@@ -3537,9 +3538,9 @@ inline void digital_registrator(unsigned int *carrent_active_functions, unsigned
         if (comp)
         {
           if (arr_identifiers[IDENTIFIER_BIT_ARRAY_MAX_I_BASE - 1] != NULL)
-            continue_monitoring_max_I_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions);
+            continue_monitoring_max_I_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, carrent_active_functions, number_main_canal);
           else
-            start_monitoring_max_I_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions);
+            start_monitoring_max_I_base(time_from_start_record_dr, buffer_for_save_dr_record, arr_identifiers, &next_free_array, carrent_active_functions, number_main_canal);
         }
         else
         {
@@ -5436,9 +5437,6 @@ inline void main_protection(void)
   }
   /**************************/
 
-  //"Основний ТН2" може ще активуватися з налаштувань меню
-  active_functions[RANG_OSNOVNYJ_TN2_RPN >> 5] |= ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_OSNOVNYJ_TN2)) != 0) << (RANG_OSNOVNYJ_TN2_RPN & 0x1f);
-
 #if (((MODYFIKACIA_VERSII_PZ / 10) & 0x1) != 0)
 
 #define N_SOURCE 3
@@ -5824,7 +5822,8 @@ inline void main_protection(void)
   /***********************************************************/
 
   //Визначаємо номер основного каналу
-  unsigned int number_main_canal = 1 + (_CHECK_SET_BIT(active_functions, RANG_OSNOVNYJ_TN2_RPN) != 0);
+  unsigned int const number_main_canal = 1 +
+                                         (((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) == 0) ? 0 : (((_CHECK_SET_BIT(active_functions, RANG_OSNOVNYJ_TN2_RPN) == 0) && ((current_settings_prt.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_OSNOVNYJ_TN2)) == 0)) ? 0 : 1));
 
   //Логічні схеми мають працювати тільки у тому випадку, якщо немє сигналу "Аварийная неисправность"
   if (_CHECK_SET_BIT(active_functions, RANG_AVAR_DEFECT) == 0)

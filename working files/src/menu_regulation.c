@@ -36,7 +36,8 @@ void make_ekran_regulation(void)
   copying_active_functions_for_lower_moduls = 0; //Помічаємо, що зчитування значеннь активних функцій завершене
 
   //Визначаємо номер основного каналу
-  unsigned int number_main_canal = 1 + (_CHECK_SET_BIT(digital_signals, RANG_OSNOVNYJ_TN2_RPN) != 0);
+  unsigned int const number_main_canal = 1 +
+                                         (((current_settings.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_TRANSF)) == 0) ? 0 : (((_CHECK_SET_BIT(digital_signals, RANG_OSNOVNYJ_TN2_RPN) == 0) && ((current_settings.control_rpn & MASKA_FOR_BIT(INDEX_ML_CTRRPN_OSNOVNYJ_TN2)) == 0)) ? 0 : 1));
 
   /*******************************/
   //Визначаємо струм-напругу основного і допоміжного каналів
