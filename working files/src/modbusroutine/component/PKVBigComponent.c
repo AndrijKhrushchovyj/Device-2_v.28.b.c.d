@@ -50,6 +50,7 @@ int getPKVBigModbusBit(int x)
   UNUSED(x);
   return MARKER_OUTPERIMETR;
 }//getDOUTBigModbusRegister(int adrReg)
+
 int setPKVBigModbusRegister(int adrReg, int dataReg)
 {
   //записать содержимое регистра

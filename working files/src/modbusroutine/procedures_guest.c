@@ -585,7 +585,7 @@ int configAnalogRegistrator(int recordNumber, int registerNumber,
     char idetyficator[AR_NUMBER_ANALOG_CANALES][16] = {
       "I TC1           ", "U 已1           ", "I 已2           ",
       "U 已2           ", "f 已1           ", "f 已2           ",
-      "3               "
+      "OLTC Curr.Pos.  "
       };
 
     switch (registerNumber)
