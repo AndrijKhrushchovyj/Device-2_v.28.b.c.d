@@ -1308,6 +1308,7 @@ inline void Umin_handler(unsigned int number_main_canal, unsigned int *p_active_
 /*****************************************************/
 // ÐÏÍ
 /*****************************************************/
+// #pragma optimize = none
 inline void RPN_handler(unsigned int triple_wound, unsigned int number_main_canal, unsigned int *p_active_functions, unsigned int number_group_stp)
 {
   //1-ãðóïà = 0; 2-ãðóïà = 1
@@ -5412,6 +5413,10 @@ inline void main_protection(void)
     active_functions[RANG_NOMINALNA_POZYCIJA_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_NOMINALNA_POZYCIJA_RPN) != 0) << (RANG_NOMINALNA_POZYCIJA_RPN & 0x1f);
     active_functions[RANG_N_POLOGENNJA_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_N_POLOGENNJA_RPN) != 0) << (RANG_N_POLOGENNJA_RPN & 0x1f);
     active_functions[RANG_CLEAR_BLK_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_CLEAR_BLK_RPN) != 0) << (RANG_CLEAR_BLK_RPN & 0x1f);
+    active_functions[RANG_UBAVYTY_FROM_KB_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_UBAVYTY_FROM_KB_RPN) != 0) << (RANG_UBAVYTY_FROM_KB_RPN & 0x1f);
+    active_functions[RANG_PRYBAVYTY_FROM_KB_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_PRYBAVYTY_FROM_KB_RPN) != 0) << (RANG_PRYBAVYTY_FROM_KB_RPN & 0x1f);
+    active_functions[RANG_UBAVYTY_FROM_UPPER_LEVEL_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_UBAVYTY_FROM_UPPER_LEVEL_RPN) != 0) << (RANG_UBAVYTY_FROM_UPPER_LEVEL_RPN & 0x1f);
+    active_functions[RANG_PRYBAVYTY_FROM_UPPER_LEVEL_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_PRYBAVYTY_FROM_UPPER_LEVEL_RPN) != 0) << (RANG_PRYBAVYTY_FROM_UPPER_LEVEL_RPN & 0x1f);
 
     //ÇÑÕ
     active_functions[RANG_KONTROL_UBAVYTY_ZSKh >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_KONTROL_UBAVYTY_ZSKh) != 0) << (RANG_KONTROL_UBAVYTY_ZSKh & 0x1f);
