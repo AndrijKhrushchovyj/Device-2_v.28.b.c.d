@@ -58,6 +58,24 @@ int getFileRPNRegister20(int recordNumber, int registerNumber, int recordLen)
   }//if(countGroupBit>0)
   else if(privateRPNSelUstRecordNumber(recordNumber))
   {
+//- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   if(recordNumber == 20)
+   {
+/*
+            {"   Логический   ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "     Ошибка     "},
+            {"    Логічний    ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "    Помилка     "},
+0=Логометричний; 1=Сельсиновий; 2=ДДК; 3=Струмова петля 4–20мА; 4=Логічний
+*/
+     switch(edition_settings.type_control_location)
+     {
+       case 0: return 4;//4=Логічний
+       case 1: return 0;//0=Логометричний;
+       case 2: return 1;//1=Сельсиновий;
+       case 3: return 2;//2=ДДК;
+     }//switch
+     return 0;
+   }//if(recordNumber == 20)
+//- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     return GET_UST_REGISTER000FOR20(FILEPERIF_RPNREGISTER2021);
   }
 
@@ -100,6 +118,7 @@ int setFileRPNRegister21(int recordNumber, int recordLen, unsigned short *dataPa
 ////-POST--POST--POST--POST--POST--POST--POST--POST--POST--POST--POST-
 int postFileRPNRegister21(int recordNumber, int recordLen, unsigned short *dataPacket)
 {
+  extern int upravlSetting;//флаг Setting
   for(int registerNumber=0; registerNumber<recordLen; registerNumber++)
   {
     if(registerNumber == 0) continue;
@@ -123,6 +142,29 @@ int postFileRPNRegister21(int recordNumber, int recordLen, unsigned short *dataP
 
     else if(privateRPNSelUstRecordNumber(recordNumber))
     {
+//- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   if(recordNumber == 20)
+   {
+/*
+            {"   Логический   ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "     Ошибка     "},
+            {"    Логічний    ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "    Помилка     "},
+0=Логометричний; 1=Сельсиновий; 2=ДДК; 3=Струмова петля 4–20мА; 4=Логічний
+*/
+     uint32_t *editValue = (uint32_t*)&edition_settings.type_control_location;
+     switch(value)
+     {
+       case 0: value = 1; break;//0=Логометричний;
+       case 1: value = 2; break;//1=Сельсиновий;
+       case 2: value = 3; break;//2=ДДК;
+       case 4: value = 0; break;//4=Логічний
+       default: value = 0;
+     }//switch
+     (*editValue) = value;
+
+     upravlSetting = 1;//флаг Setting
+     continue;
+   }//if(recordNumber == 20)
+//- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
       int errorV = POST_UST_REGISTER000FOR21(FILEPERIF_RPNREGISTER2021);
       if(errorV == 1) continue;
     }//if

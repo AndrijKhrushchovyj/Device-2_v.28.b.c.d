@@ -229,6 +229,7 @@ int ustFunc000for2021(int fileRecordNumber, int registerNumber, int *multer, int
       (*multer) = 1;
       (*editValue) = (uint32_t*)&edition_settings.type_control_location;
       if(regUst<0 || regUst>4) diapazon=0;
+      if(regUst == 3) diapazon=0;
       break;
     case (FILENUMBER(FILEPERIF_RPNREGISTER2021)+RECORDNUMBER(21)):
       (*multer) = 1;
@@ -237,13 +238,13 @@ int ustFunc000for2021(int fileRecordNumber, int registerNumber, int *multer, int
       break;
     case (FILENUMBER(FILEPERIF_RPNREGISTER2021)+RECORDNUMBER(22)):
       (*multer) = 1;
-      (*editValue) = (uint32_t*)&edition_settings.number_steps_rpn;
-      if(regUst<NUMBER_STEPS_RPN_MIN || regUst>NUMBER_STEPS_RPN_MAX) diapazon=0;
+      (*editValue) = (uint32_t*)&current_step_logical;
+//      if(regUst<NUMBER_STEPS_RPN_MIN || regUst>NUMBER_STEPS_RPN_MAX) diapazon=0;
       break;
     case (FILENUMBER(FILEPERIF_RPNREGISTER2021)+RECORDNUMBER(23)):
       (*multer) = 1;
-      (*editValue) = (uint32_t*)&edition_settings.number_steps_rpn;
-      if(regUst<NUMBER_STEPS_RPN_MIN || regUst>NUMBER_STEPS_RPN_MAX) diapazon=0;
+      (*editValue) = (uint32_t*)&edition_settings.number_step_nominal_rpn;
+      if(regUst<LOCATION_RPN_MIN/* || regUst>NUMBER_STEPS_RPN_MAX*/) diapazon=0;
       break;
 ////RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-RPN-
 ////ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+ZNX+

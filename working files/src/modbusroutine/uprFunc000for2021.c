@@ -374,6 +374,9 @@ int uprFunc000for2021(int actControl, int fileRecordNumber, int registerNumber, 
         (*uprMaska)   = INDEX_ML_CTRRPN_PERMIT_TEST;
         break;
       case 0x70000:
+        (*uprMaska)   = INDEX_ML_CTRRPN_REGYM;//INDEX_ML_CTRRPN_TM_MODE;
+        break;
+      case 0x80000:
         (*uprMaska)   = INDEX_ML_CTRRPN_TM_MODE;
         break;
       }//switch(registerFractNumber)
