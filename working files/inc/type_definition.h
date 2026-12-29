@@ -170,6 +170,9 @@ typedef struct
 
   unsigned int number_steps_rpn;        //Кількість ступенів РПН
   unsigned int number_step_nominal_rpn; //Номер номінального положення РПН
+
+  int timeout_fix_loc;
+
   //Тип контролю положення РПН
   int type_control_location; // 0 - "Логічний"
                              // 1 - "Логометр"

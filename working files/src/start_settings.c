@@ -1420,6 +1420,8 @@ void min_settings(__SETTINGS *target_label)
   target_label->type_control_location = VALUE_TYPE_CONTROL_LOCATION_WORK;
   current_step_logical = NUMBER_STEPS_RPN_UNDEFINED;
 
+  target_label->timeout_fix_loc = TIMEOUT_FIX_LOC_WORK;
+
   target_label->prefault_number_periods = TIMEOUT_PREFAULT_WORK / 20;
   target_label->postfault_number_periods = TIMEOUT_POSTFAULT_WORK / 20;
   target_label->diskretnt_number_periods = TIMEOUT_DISKRETN_WORK / 20;

@@ -1856,7 +1856,7 @@ void main_manu_function(void)
                     current_ekran.index_position = 0;
 
                   if (
-                    (current_ekran.index_position == INDEX_ML_CALIBRATION) &&
+                    (current_ekran.index_position == INDEX_ML_CALIBRATION_LOCATION) &&
                     (((current_settings.type_control_location != 1) && (current_settings.type_control_location != 2))))
                     current_ekran.index_position++;
                 } while (current_ekran.index_position >= MAX_ROW_FOR_CHOSE_SETTINGS_CONTROL_LOCATION);
@@ -2801,19 +2801,25 @@ void main_manu_function(void)
                 else if (current_ekran.current_level == EKRAN_CHOOSE_SETTINGS_CONTROL_LOCATION)
                 {
                   //Натисну кнопка Enter у вікні вибору всіх настройок для контролю положення РПН
-                  if (current_ekran.index_position == INDEX_ML_STP_CONTROL_LOCATION)
+                  if (current_ekran.index_position == INDEX_ML_STP_LOCATION)
                   {
                     //Запам'ятовуємо поперердній екран
                     //Переходимо на меню відображення уставок для контролю положення РПН
                     current_ekran.current_level = EKRAN_STP_CONTROL_LOCATION;
                   }
-                  else if (current_ekran.index_position == INDEX_ML_TYPE_CONTROL_LOCATION)
+                  else if (current_ekran.index_position == INDEX_ML_TMO_LOCATION)
+                  {
+                    //Запам'ятовуємо поперердній екран
+                    //Переходимо на меню відображення витримок для контролю положення РПН
+                    current_ekran.current_level = EKRAN_TMO_CONTROL_LOCATION;
+                  }
+                  else if (current_ekran.index_position == INDEX_ML_TYPE_LOCATION)
                   {
                     //Запам'ятовуємо поперердній екран
                     //Переходимо на меню відображення типу контролю положення РПН
                     current_ekran.current_level = EKRAN_CHOOSE_TYPE_CONTROL_LOCATION;
                   }
-                  else if (current_ekran.index_position == INDEX_ML_CALIBRATION)
+                  else if (current_ekran.index_position == INDEX_ML_CALIBRATION_LOCATION)
                   {
                     //Запам'ятовуємо поперердній екран
                     //Переходимо на меню усправління сельсиновго положення
@@ -3935,7 +3941,7 @@ void main_manu_function(void)
                       current_ekran.index_position = MAX_ROW_FOR_CHOSE_SETTINGS_CONTROL_LOCATION - 1;
 
                     if (
-                      (current_ekran.index_position == INDEX_ML_CALIBRATION) &&
+                      (current_ekran.index_position == INDEX_ML_CALIBRATION_LOCATION) &&
                       (((current_settings.type_control_location != 1) && (current_settings.type_control_location != 2))))
                       current_ekran.index_position--;
                   } while (current_ekran.index_position < 0);
@@ -4729,7 +4735,7 @@ void main_manu_function(void)
                       current_ekran.index_position = 0;
 
                     if (
-                      (current_ekran.index_position == INDEX_ML_CALIBRATION) &&
+                      (current_ekran.index_position == INDEX_ML_CALIBRATION_LOCATION) &&
                       (((current_settings.type_control_location != 1) && (current_settings.type_control_location != 2))))
                       current_ekran.index_position++;
                   } while (current_ekran.index_position >= MAX_ROW_FOR_CHOSE_SETTINGS_CONTROL_LOCATION);
@@ -5420,6 +5426,7 @@ void main_manu_function(void)
       case EKRAN_TIMEOUT_UP_GROUP4:
       case EKRAN_CONTROL_UP:
       case EKRAN_STP_CONTROL_LOCATION:
+      case EKRAN_TMO_CONTROL_LOCATION:
       case EKRAN_CHOOSE_TYPE_CONTROL_LOCATION:
       case EKRAN_TRANSFORMATOR_INFO:
       case EKRAN_DOPUSK_DV_UVV:
@@ -5715,6 +5722,14 @@ void main_manu_function(void)
                 position_in_current_level_menu[EKRAN_STP_CONTROL_LOCATION] = current_ekran.index_position;
                 //Формуємо екран відображення кількості ступенів РПН
                 make_ekran_setpoints_control_location();
+              }
+              else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+              {
+                if (current_ekran.index_position >= MAX_ROW_FOR_TMO_CONTROL_LOCATION)
+                  current_ekran.index_position = 0;
+                position_in_current_level_menu[EKRAN_TMO_CONTROL_LOCATION] = current_ekran.index_position;
+                //Формуємо екран відображення витримок контролю положення
+                make_ekran_timeout_control_location();
               }
               else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
               {
@@ -6231,6 +6246,14 @@ void main_manu_function(void)
                     }
                     current_ekran.position_cursor_x = COL_NUMBER_STEPS_RPN_BEGIN;
                   }
+                  else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+                  {
+                    if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+                    {
+                      edition_settings.timeout_fix_loc = current_settings.timeout_fix_loc;
+                    }
+                    current_ekran.position_cursor_x = COL_TMO_FIX_LOC_BEGIN;
+                  }
                   else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                   {
                     edition_settings.type_control_location = current_settings.type_control_location;
@@ -6740,6 +6763,14 @@ void main_manu_function(void)
                     else if (current_ekran.index_position == INDEX_ML_STP_TYPE_CTR_LOC_NUMBER_CURRENT)
                     {
                       if (edition_current_step_logical != current_step_logical)
+                        found_changes = 1;
+                    }
+                  }
+                  else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+                  {
+                    if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+                    {
+                      if (edition_settings.timeout_fix_loc != current_settings.timeout_fix_loc)
                         found_changes = 1;
                     }
                   }
@@ -7754,6 +7785,26 @@ void main_manu_function(void)
                         if (edition_current_step_logical != current_step_logical)
                         {
                           current_step_logical = edition_current_step_logical;
+                        }
+                        //Виходимо з режиму редагування
+                        current_ekran.edition = 0;
+                      }
+                    }
+                  }
+                  else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+                  {
+                    if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+                    {
+                      if (check_data_setpoint(edition_settings.timeout_fix_loc, TIMEOUT_FIX_LOC_MIN, TIMEOUT_FIX_LOC_MAX) == 1)
+                      {
+                        if (edition_settings.timeout_fix_loc != current_settings.timeout_fix_loc)
+                        {
+                          //Помічаємо, що поле структури зараз буде змінене
+                          changed_settings = CHANGED_ETAP_EXECUTION;
+
+                          current_settings.timeout_fix_loc = edition_settings.timeout_fix_loc;
+                          //Формуємо запис у таблиці настройок про зміну конфігурації і ініціюємо запис у EEPROM нових настройок
+                          fix_change_settings(0, 1);
                         }
                         //Виходимо з режиму редагування
                         current_ekran.edition = 0;
@@ -9057,6 +9108,25 @@ void main_manu_function(void)
                   //Формуємо екран відображення кількості ступенів РПН
                   make_ekran_setpoints_control_location();
                 }
+                else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+                {
+                  if (current_ekran.edition == 0)
+                  {
+                    if (--current_ekran.index_position < 0)
+                      current_ekran.index_position = MAX_ROW_FOR_TMO_CONTROL_LOCATION - 1;
+                    position_in_current_level_menu[EKRAN_TMO_CONTROL_LOCATION] = current_ekran.index_position;
+                  }
+                  else
+                  {
+                    //Редагування числа
+                    if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+                    {
+                      edition_settings.timeout_fix_loc = edit_setpoint(1, edition_settings.timeout_fix_loc, 1, COL_TMO_FIX_LOC_COMMA, COL_TMO_FIX_LOC_END, 100);
+                    }
+                  }
+                  //Формуємо екран відображення витимок контролю положення
+                  make_ekran_timeout_control_location();
+                }
                 else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                 {
                   if (--current_ekran.index_position < 0)
@@ -9924,6 +9994,25 @@ void main_manu_function(void)
                   //Формуємо екран відображення кількості ступенів РПН
                   make_ekran_setpoints_control_location();
                 }
+                else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+                {
+                  if (current_ekran.edition == 0)
+                  {
+                    if (++current_ekran.index_position >= MAX_ROW_FOR_TMO_CONTROL_LOCATION)
+                      current_ekran.index_position = 0;
+                    position_in_current_level_menu[EKRAN_TMO_CONTROL_LOCATION] = current_ekran.index_position;
+                  }
+                  else
+                  {
+                    //Редагування числа
+                    if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+                    {
+                      edition_settings.timeout_fix_loc = edit_setpoint(0, edition_settings.timeout_fix_loc, 1, COL_TMO_FIX_LOC_COMMA, COL_TMO_FIX_LOC_END, 100);
+                    }
+                  }
+                  //Формуємо екран відображення витимок контролю положення
+                  make_ekran_timeout_control_location();
+                }
                 else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                 {
                   if (++current_ekran.index_position >= MAX_ROW_FOR_TYPE_CONTROL_LOCATION)
@@ -10776,8 +10865,23 @@ void main_manu_function(void)
                   if ((current_ekran.position_cursor_x < COL_NUMBER_STEPS_RPN_BEGIN) ||
                       (current_ekran.position_cursor_x > COL_NUMBER_STEPS_RPN_END))
                     current_ekran.position_cursor_x = COL_NUMBER_STEPS_RPN_BEGIN;
+
                   //Формуємо екран відображення кількості ступенів РПН
                   make_ekran_setpoints_control_location();
+                }
+                else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+                {
+                  if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+                  {
+                    if (current_ekran.position_cursor_x == COL_TMO_FIX_LOC_COMMA)
+                      current_ekran.position_cursor_x++;
+                    if ((current_ekran.position_cursor_x < COL_TMO_FIX_LOC_BEGIN) ||
+                        (current_ekran.position_cursor_x > COL_TMO_FIX_LOC_END))
+                      current_ekran.position_cursor_x = COL_TMO_FIX_LOC_BEGIN;
+                  }
+
+                  //Формуємо екран відображення витримок контролю положення
+                  make_ekran_timeout_control_location();
                 }
                 else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                 {
@@ -11606,6 +11710,20 @@ void main_manu_function(void)
                     current_ekran.position_cursor_x = COL_NUMBER_STEPS_RPN_END;
                   //Формуємо екран відображення кількості ступенів РПН
                   make_ekran_setpoints_control_location();
+                }
+                else if (current_ekran.current_level == EKRAN_TMO_CONTROL_LOCATION)
+                {
+                  if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+                  {
+                    if (current_ekran.position_cursor_x == COL_TMO_FIX_LOC_COMMA)
+                      current_ekran.position_cursor_x--;
+                    if ((current_ekran.position_cursor_x < COL_TMO_FIX_LOC_BEGIN) ||
+                        (current_ekran.position_cursor_x > COL_TMO_FIX_LOC_END))
+                      current_ekran.position_cursor_x = COL_TMO_FIX_LOC_END;
+                  }
+
+                  //Формуємо екран відображення витримок контролю положення
+                  make_ekran_timeout_control_location();
                 }
                 else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                 {

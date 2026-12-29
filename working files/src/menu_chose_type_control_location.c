@@ -8,15 +8,19 @@ void make_ekran_chose_settings_type_control_location(void)
   const unsigned char name_string[MAX_NAMBER_LANGUAGE][MAX_ROW_FOR_CHOSE_SETTINGS_CONTROL_LOCATION][MAX_COL_LCD] =
     {
       {" Уставки        ",
+       " Выдержки       ",
        " Тип контр.пол. ",
        " Калибр.УП РПН  "},
       {" Уставки        ",
+       " Витримки       ",
        " Тип контр.пол. ",
        " Калібр.ВП РПН  "},
       {" Pickups        ",
+       " Operate delays ",
        " Pos.Ctrl.Type  ",
        " OLTC PI Calibr."},
       {" Баскару        ",
+       " Кyрулар        ",
        " Тип контр.пол. ",
        " Калибр.УП РПН  "}};
   unsigned char name_string_tmp[MAX_ROW_FOR_CHOSE_SETTINGS_CONTROL_LOCATION][MAX_COL_LCD];
@@ -38,7 +42,7 @@ void make_ekran_chose_settings_type_control_location(void)
   //Калібр.СУП РПН
   if ((current_settings.type_control_location != 1) && (current_settings.type_control_location != 2))
   {
-    unsigned int i = INDEX_ML_CALIBRATION - additional_current;
+    unsigned int i = INDEX_ML_CALIBRATION_LOCATION - additional_current;
 
     if ((i + 1) <= position_temp)
       position_temp--;
@@ -223,6 +227,114 @@ void make_ekran_setpoints_control_location(void)
   // if (current_ekran.edition == 0)
   //   current_ekran.cursor_on = 0;
   // else
+  current_ekran.cursor_on = 1;
+
+  //Курсор не мигає
+  if (current_ekran.edition == 0)
+    current_ekran.cursor_blinking_on = 0;
+  else
+    current_ekran.cursor_blinking_on = 1;
+  //Обновити повністю весь екран
+  current_ekran.current_action = ACTION_WITH_CARRENT_EKRANE_FULL_UPDATE;
+}
+/*****************************************************/
+
+/*****************************************************/
+//Формуємо екран відображення витримокк для контролю положення
+/*****************************************************/
+void make_ekran_timeout_control_location(void)
+{
+  const unsigned char name_string[MAX_NAMBER_LANGUAGE][MAX_ROW_FOR_TMO_CONTROL_LOCATION][MAX_COL_LCD] =
+    {
+      {" Фикс.положения "},
+      {" Фікс.положення "},
+      {" Фикс.положения "},
+      {" Фикс.положения "}};
+
+  int const index_language = index_language_in_array(current_settings.language);
+
+  unsigned int position_temp = current_ekran.index_position;
+  unsigned int index_of_ekran;
+
+  unsigned int vaga, value = 0, first_symbol;
+
+  //Множення на два величини position_temp потрібне для того, бо наодн позицію ми використовуємо два рядки (назва + значення)
+  index_of_ekran = ((position_temp << 1) >> POWER_MAX_ROW_LCD) << POWER_MAX_ROW_LCD;
+
+  for (unsigned int i = 0; i < MAX_ROW_LCD; i++)
+  {
+    unsigned int index_of_ekran_tmp = index_of_ekran >> 1;
+    unsigned int view = ((current_ekran.edition == 0) || (position_temp != index_of_ekran_tmp));
+
+    if (index_of_ekran_tmp < MAX_ROW_FOR_TMO_CONTROL_LOCATION)
+    {
+      if ((i & 0x1) == 0)
+      {
+        //У непарному номері рядку виводимо заголовок
+
+        for (unsigned int j = 0; j < MAX_COL_LCD; j++)
+          working_ekran[i][j] = name_string[index_language][index_of_ekran >> 1][j];
+
+        if (index_of_ekran_tmp == INDEX_ML_TMO_FIX_LOC)
+        {
+          vaga = 10000; //максимальний ваговий коефіцієнт
+          if (view == true)
+            value = current_settings.timeout_fix_loc; //у змінну value поміщаємо значення вуитримку фіксації положення
+          else
+            value = edition_settings.timeout_fix_loc;
+        }
+
+        first_symbol = 0; //помічаємо, що ще ніодин значущий символ не виведений
+      }
+      else
+      {
+        //У парному номері рядку виводимо значення уставки
+        for (unsigned int j = 0; j < MAX_COL_LCD; j++)
+        {
+          if (
+            ((j < COL_TMO_FIX_LOC_BEGIN) || (j > COL_TMO_FIX_LOC_END)) &&
+            (j != (COL_TMO_FIX_LOC_END + 2)))
+            working_ekran[i][j] = ' ';
+          else if (j == COL_TMO_FIX_LOC_COMMA)
+            working_ekran[i][j] = ',';
+          else if (j == (COL_TMO_FIX_LOC_END + 2))
+            working_ekran[i][j] = odynyci_vymirjuvannja[index_language][INDEX_SECOND];
+          else
+            calc_symbol_and_put_into_working_ekran((working_ekran[i] + j), &value, &vaga, &first_symbol, j, COL_TMO_FIX_LOC_COMMA, view, 0);
+        }
+      }
+    }
+    else
+      for (unsigned int j = 0; j < MAX_COL_LCD; j++)
+        working_ekran[i][j] = ' ';
+
+    index_of_ekran++;
+  }
+
+  //Відображення курору по вертикалі і курсор завжди має бути у полі із значенням устаки
+  current_ekran.position_cursor_y = ((position_temp << 1) + 1) & (MAX_ROW_LCD - 1);
+  //Курсор по горизонталі відображається на першому символі у випадку, коли ми не в режимі редагування, інакше позиція буде визначена у функцї main_manu_function
+  if (current_ekran.edition == 0)
+  {
+    int last_position_cursor_x = MAX_COL_LCD;
+    if (current_ekran.index_position == INDEX_ML_TMO_FIX_LOC)
+    {
+      current_ekran.position_cursor_x = COL_TMO_FIX_LOC_BEGIN;
+      last_position_cursor_x = COL_TMO_FIX_LOC_END;
+    }
+
+    //Підтягуємо курсор до першого символу
+    while (((working_ekran[current_ekran.position_cursor_y][current_ekran.position_cursor_x + 1]) == ' ') &&
+           (current_ekran.position_cursor_x < (last_position_cursor_x - 1)))
+      current_ekran.position_cursor_x++;
+
+    //Курсор ставимо так, щоб він був перед числом
+    if (((working_ekran[current_ekran.position_cursor_y][current_ekran.position_cursor_x]) != ' ') &&
+        (current_ekran.position_cursor_x > 0))
+      current_ekran.position_cursor_x--;
+  }
+
+  //Курсор видимий
   current_ekran.cursor_on = 1;
 
   //Курсор не мигає

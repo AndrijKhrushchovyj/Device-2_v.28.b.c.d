@@ -78,6 +78,7 @@ void make_ekran_chose_control(void);
 void make_ekran_chose_settings_type_control_location(void);
 void make_ekran_calibration(void);
 void make_ekran_setpoints_control_location(void);
+void make_ekran_timeout_control_location(void);
 void make_ekran_type_control_location(void);
 void make_ekran_chose_settings(void);
 void make_ekran_chose_passwords(void);
