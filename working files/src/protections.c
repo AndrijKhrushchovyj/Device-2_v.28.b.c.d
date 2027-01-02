@@ -1947,9 +1947,21 @@ inline void detector_position_control(unsigned int *p_active_functions)
 //Контроль положення (крім логічного контролю)
 /*****************************************************/
 //#pragma optimize=none
-inline int control_pologennja_part1(unsigned int *p_active_functions)
+inline int control_pologennja_part1(unsigned int *p_active_functions, int *const p_current_step_current)
 {
   int need_logic_control = 0;
+
+  //Блокування Зміни n Положення РПН
+  int flag = (_CHECK_SET_BIT(p_active_functions, RANG_PEREKLYUCHENNYA_RPN) != 0) << 0;
+  _TIMER_0_T(INDEX_TIMER_CONTROL_LOCATION, current_settings_prt.timeout_fix_loc, flag, 0, flag, 1);
+  if ((flag & (1u << 1)) != 0)
+  {
+    _SET_BIT(p_active_functions, RANG_BLCK_CHANGE_N_POS_BIT);
+  }
+  else
+  {
+    _CLEAR_BIT(p_active_functions, RANG_BLCK_CHANGE_N_POS_BIT);
+  }
 
   //Мінімальна перевірка можливості роботи контролю положення по сельсинових датчиках
   if ((angle_selsyn_end - angle_selsyn_begin) == 0)
@@ -1982,6 +1994,7 @@ inline int control_pologennja_part1(unsigned int *p_active_functions)
   }
 
   //ДДККП
+  uint32_t ddkkp_control = 0;
   uint32_t const low_trtrad =
     (_CHECK_SET_BIT(p_active_functions, RANG_BCD_0_BIT) != 0) * 1 +
     (_CHECK_SET_BIT(p_active_functions, RANG_BCD_1_BIT) != 0) * 2 +
@@ -1991,6 +2004,29 @@ inline int control_pologennja_part1(unsigned int *p_active_functions)
     (_CHECK_SET_BIT(p_active_functions, RANG_BCD_4_BIT) != 0) * 1 +
     (_CHECK_SET_BIT(p_active_functions, RANG_BCD_5_BIT) != 0) * 2;
   if (low_trtrad > 9)
+  {
+    ddkkp_control |= (1u << 0);
+  }
+
+  //ДДККП контроль максимальної кількості перемикань
+  unsigned int const current_step_ddkkp = 10 * high_trtrad + low_trtrad;
+  if (current_step_ddkkp > current_settings_prt.number_steps_rpn)
+  {
+    ddkkp_control |= (1u << 1);
+  }
+
+  //ДДККП контроль парності
+  if (
+    ((current_settings_prt.control_control_location & MASKA_FOR_BIT(INDEX_ML_CTRLCL_PARITY - _CTRL_CONTROL_LOCATION_BIT_SETTINGS)) != 0) &&
+    (((low_trtrad & 0x1) != 0) != (_CHECK_SET_BIT(p_active_functions, RANG_BCD_EVEN_BIT) != 0)))
+  {
+    ddkkp_control |= (1u << 2);
+  }
+
+  //Код ДДККП недостовірний
+  if (
+    ((flag & (1u << 1)) == 0) &&
+    (ddkkp_control != 0))
   {
     _SET_BIT(p_active_functions, RANG_BCD_ERR_BIT);
   }
@@ -2025,11 +2061,11 @@ inline int control_pologennja_part1(unsigned int *p_active_functions)
     if ((a - current_step_tmp * b) > ((current_step_tmp + 1) * b - a))
       current_step_tmp += 1;
 
-    current_step = current_step_tmp + 1;
-    current_step_logical = current_step;
+    *p_current_step_current = current_step_tmp + 1;
+    // current_step_logical = current_step;
   }
   else if (
-    (current_settings.type_control_location == 2) &&
+    (current_settings_prt.type_control_location == 2) &&
     ((state_spi1_task & STATE_ANGLE_EEPROM_GOOD) != 0) &&
     (_CHECK_SET_BIT(diagnostyka, ERROR_CALIBRATION_SELSYN) == 0) &&
     (_CHECK_SET_BIT(set_diagnostyka, ERROR_CALIBRATION_SELSYN) == 0) &&
@@ -2072,15 +2108,15 @@ inline int control_pologennja_part1(unsigned int *p_active_functions)
         current_step_tmp = -1.0f; /*ця ситуація не мала б ніколи виникати, але якщо виникне, то буде повідомлення що нульова позиція. бо після цих операцій  ми додамо "1", а "-1 + 1 = 0"*/
     }
 
-    current_step = (int) current_step_tmp + 1;
-    current_step_logical = current_step;
+    *p_current_step_current = (int) current_step_tmp + 1;
+    // current_step_logical = current_step;
   }
   else if (
-    (current_settings.type_control_location == 3) &&
-    (_CHECK_SET_BIT(p_active_functions, RANG_BCD_ERR_BIT) == 0))
+    (current_settings_prt.type_control_location == 3) &&
+    (ddkkp_control == 0))
   {
-    current_step = 10 * high_trtrad + low_trtrad;
-    current_step_logical = current_step;
+    *p_current_step_current = current_step_ddkkp;
+    // current_step_logical = current_step;
   }
   else
   {
@@ -2101,7 +2137,7 @@ inline int control_pologennja_part1(unsigned int *p_active_functions)
 //Контроль положення (логічний контроль)
 /*****************************************************/
 //#pragma optimize=none
-inline void control_pologennja_logic(unsigned int *p_active_functions, int const need_logic_control)
+inline void control_pologennja_logic(unsigned int *p_active_functions, int const need_logic_control, int *const p_current_step_current)
 {
   if (need_logic_control != 0)
   {
@@ -2202,8 +2238,17 @@ inline void control_pologennja_logic(unsigned int *p_active_functions, int const
         current_step_logical = current_settings_prt.number_step_nominal_rpn;
     }
 
-    current_step = current_step_logical;
+    *p_current_step_current = current_step_logical;
+  }
 
+  if (global_timers[INDEX_TIMER_CONTROL_LOCATION] < 0)
+  {
+    current_step = *p_current_step_current;
+    current_step_logical = current_step;
+  }
+
+  if (need_logic_control != 0)
+  {
     detector_position_control(p_active_functions);
   }
 }
@@ -5838,7 +5883,8 @@ inline void main_protection(void)
     /**************************/
     //Контроль положення (без логічного контролю)
     /**************************/
-    int const need_logic_control = control_pologennja_part1(active_functions);
+    int current_step_current = current_step;
+    int const need_logic_control = control_pologennja_part1(active_functions, &current_step_current);
     /**************************/
 
     /**************************/
@@ -6157,7 +6203,7 @@ inline void main_protection(void)
     /**************************/
     //Контроль положення логічного контролю
     /**************************/
-    control_pologennja_logic(active_functions, need_logic_control);
+    control_pologennja_logic(active_functions, need_logic_control, &current_step_current);
     /**************************/
 
     /**************************/
