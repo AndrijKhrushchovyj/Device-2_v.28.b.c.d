@@ -4,6 +4,7 @@
 #include "libraries.h"
 #include "variables_global.h"
 #include "functions_global.h"
+#include "variables_global_m.h"
 
 __test_watchdog testWatchDogTmp =
   {
@@ -560,8 +561,7 @@ void periodical_operations_communication(unsigned int ar_working)
         password_set_LAN = 1;
     }
 
-    // if (LAN_received_count > 0)
-    //   inputPacketParserLAN();
+    if (LAN_received_count > 0) inputPacketParserLAN();
   }
 #endif
 
@@ -596,8 +596,8 @@ void periodical_operations_communication(unsigned int ar_working)
       //Робота з Watchdog
       watchdog_routine(UNITED_BITS_WATCHDOG, 13);
 
-      // //Обробляємо запит
-      // inputPacketParserRS485();
+      //Обробляємо запит
+      inputPacketParserRS485();
 
       //Виставляємо, що кількість прийнятих байт рівна 0
       RxBuffer_RS485_count = 0;
@@ -917,7 +917,7 @@ int main(void)
   //Ініціалізація компонет Ігоря для Modbus + USB
   /**********************/
   watchdog_l2 = true;
-  // global_component_installation();
+  global_component_installation();
 
   USBD_Init(&USB_OTG_dev,
 #ifdef USE_USB_OTG_HS

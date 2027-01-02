@@ -78,8 +78,10 @@ enum __rang_small
   RANG_SMALL_NOMINALNA_POZYCIJA_RPN,
   RANG_SMALL_N_POLOGENNJA_RPN,
   RANG_SMALL_CLEAR_BLK_RPN,
-  RANG_SMALL_UBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN,
-  RANG_SMALL_PRYBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN,
+  RANG_SMALL_UBAVYTY_FROM_KB_RPN,
+  RANG_SMALL_PRYBAVYTY_FROM_KB_RPN,
+  RANG_SMALL_UBAVYTY_FROM_UPPER_LEVEL_RPN,
+  RANG_SMALL_PRYBAVYTY_FROM_UPPER_LEVEL_RPN,
 
   _RANG_SMALL_ZSKh_BEGIN,
   RANG_SMALL_KONTROL_UBAVYTY_ZSKh = _RANG_SMALL_ZSKh_BEGIN,
@@ -225,8 +227,6 @@ enum __rang_output_led_df_reg
   RANG_NOMINALNA_POZYCIJA_RPN,
   RANG_N_POLOGENNJA_RPN,
   RANG_CLEAR_BLK_RPN,
-  RANG_UBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN,
-  RANG_PRYBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN,
   RANG_BLOCKUVANNJA_RPN,
   RANG_RESET_DEFECT_RPN,
   RANG_PO1_U_OSN_RPN,
@@ -403,8 +403,10 @@ enum __rang_output_led_df_reg
     (1u << (RANG_SMALL_RESET_LEDS - 0))                       \
   | (1u << (RANG_SMALL_RESET_RELES - 0))                      \
   | (1u << (RANG_SMALL_CLEAR_BLK_RPN - 0))                    \
-  | (1u << (RANG_SMALL_UBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 0))\
-  | (1u << (RANG_SMALL_PRYBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 0))\
+  | (1u << (RANG_SMALL_UBAVYTY_FROM_KB_RPN - 0))              \
+  | (1u << (RANG_SMALL_PRYBAVYTY_FROM_KB_RPN - 0))            \
+  | (1u << (RANG_SMALL_UBAVYTY_FROM_UPPER_LEVEL_RPN - 0))     \
+  | (1u << (RANG_SMALL_PRYBAVYTY_FROM_UPPER_LEVEL_RPN - 0))   \
 )
 
   #define COMMAND_SIGNALES_1 (                                \
@@ -428,12 +430,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_DT1_RESET - 32))                       \
   | (1u << (RANG_SMALL_DT2_SET - 32))                         \
   | (1u << (RANG_SMALL_DT2_RESET - 32))                       \
-  | (1u << (RANG_SMALL_DT3_SET - 32))                         \
-  | (1u << (RANG_SMALL_DT3_RESET - 32))                       \
 )
 
 #define COMMAND_SIGNALES_2 (                                  \
-    (1u << (RANG_SMALL_DT4_SET - 64))                         \
+    (1u << (RANG_SMALL_DT3_SET - 64))                         \
+  | (1u << (RANG_SMALL_DT3_RESET - 64))                       \
+  | (1u << (RANG_SMALL_DT4_SET - 64))                         \
   | (1u << (RANG_SMALL_DT4_RESET - 64))                       \
   | (1u << (RANG_SMALL_LF1 - 64))                             \
   | (1u << (RANG_SMALL_LF2 - 64))                             \
@@ -460,9 +462,9 @@ enum __rang_output_led_df_reg
 #define MASKA_BUTTON_MODE_0_SIGNALS_0 (                        \
     (1u << (RANG_SMALL_RESET_LEDS - 0))                        \
   | (1u << (RANG_SMALL_RESET_RELES - 0))                       \
-  | (1u << (RANG_SMALL_CLEAR_BLK_RPN - 0))                    \
-  | (1u << (RANG_SMALL_UBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 0))\
-  | (1u << (RANG_SMALL_PRYBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 0))\
+  | (1u << (RANG_SMALL_CLEAR_BLK_RPN - 0))                     \
+  | (1u << (RANG_SMALL_UBAVYTY_FROM_KB_RPN - 0))               \
+  | (1u << (RANG_SMALL_PRYBAVYTY_FROM_KB_RPN - 0))             \
 )
 
 #define MASKA_BUTTON_MODE_0_SIGNALS_1 (                        \
@@ -486,12 +488,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_DT1_RESET - 32))                        \
   | (1u << (RANG_SMALL_DT2_SET - 32))                          \
   | (1u << (RANG_SMALL_DT2_RESET - 32))                        \
-  | (1u << (RANG_SMALL_DT3_SET - 32))                          \
-  | (1u << (RANG_SMALL_DT3_RESET - 32))                        \
 )
 
 #define MASKA_BUTTON_MODE_0_SIGNALS_2 (                        \
-    (1u << (RANG_SMALL_DT4_SET - 64))                          \
+    (1u << (RANG_SMALL_DT3_SET - 64))                          \
+  | (1u << (RANG_SMALL_DT3_RESET - 64))                        \
+  | (1u << (RANG_SMALL_DT4_SET - 64))                          \
   | (1u << (RANG_SMALL_DT4_RESET - 64))                        \
   | (1u << (RANG_SMALL_LF1 - 64))                              \
   | (1u << (RANG_SMALL_LF2 - 64))                              \
@@ -527,12 +529,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_AUTO_MODE_FROM_DV_RPN - 0))             \
   | (1u << (RANG_SMALL_BLOCK_STRUM_KOMP_RPN - 0))              \
   | (1u << (RANG_SMALL_ZOVNISHNJE_BLOCKUVANNJA_RPN - 0))       \
-  | (1u << (RANG_SMALL_BLOCK_BRP - 0))                         \
-  | (1u << (RANG_SMALL_BLOCK_UMAX2 - 0))                       \
 )
 
 #define MASKA_BUTTON_MODE_1_SIGNALS_1 (                        \
-    (1u << (RANG_SMALL_BLOCK_UMIN1 - 32))                      \
+    (1u << (RANG_SMALL_BLOCK_BRP - 32))                        \
+  | (1u << (RANG_SMALL_BLOCK_UMAX2 - 32))                      \
+  | (1u << (RANG_SMALL_BLOCK_UMIN1 - 32))                      \
   | (1u << (RANG_SMALL_BLOCK_UMIN2 - 32))                      \
   | (1u << (RANG_SMALL_BLOCK_UP1 + 0 - 32))                    \
   | (1u << (RANG_SMALL_BLOCK_UP1 + 1 - 32))                    \
@@ -562,12 +564,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_DT1_RESET - 32))                        \
   | (1u << (RANG_SMALL_DT2_SET - 32))                          \
   | (1u << (RANG_SMALL_DT2_RESET - 32))                        \
-  | (1u << (RANG_SMALL_DT3_SET - 32))                          \
-  | (1u << (RANG_SMALL_DT3_RESET - 32))                        \
 )
 
 #define MASKA_BUTTON_MODE_1_SIGNALS_2 (                        \
-    (1u << (RANG_SMALL_DT4_SET - 64))                          \
+    (1u << (RANG_SMALL_DT3_SET - 64))                          \
+  | (1u << (RANG_SMALL_DT3_RESET - 64))                        \
+  | (1u << (RANG_SMALL_DT4_SET - 64))                          \
   | (1u << (RANG_SMALL_DT4_RESET - 64))                        \
   | (1u << (RANG_SMALL_LF1 - 64))                              \
   | (1u << (RANG_SMALL_LF2 - 64))                              \
@@ -620,12 +622,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_CLEAR_BLK_RPN - 0))                     \
   | (1u << (RANG_SMALL_KONTROL_UBAVYTY_ZSKh - 0))              \
   | (1u << (RANG_SMALL_KONTROL_PRYBAVYTY_ZSKh - 0))            \
-  | (1u << (RANG_SMALL_BLOCK_BRP - 0))                        \
-  | (1u << (RANG_SMALL_BLOCK_UMAX2 - 0))                      \
 )
 
 #define MASKA_INPUT_SIGNALS_1 (                                \
-    (1u << (RANG_SMALL_BLOCK_UMIN1 - 32))                      \
+    (1u << (RANG_SMALL_BLOCK_BRP - 32))                        \
+  | (1u << (RANG_SMALL_BLOCK_UMAX2 - 32))                      \
+  | (1u << (RANG_SMALL_BLOCK_UMIN1 - 32))                      \
   | (1u << (RANG_SMALL_BLOCK_UMIN2 - 32))                      \
   | (1u << (RANG_SMALL_BLOCK_UP1 + 0 - 32))                    \
   | (1u << (RANG_SMALL_BLOCK_UP1 + 1 - 32))                    \
@@ -655,12 +657,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_DT1_RESET - 32))                        \
   | (1u << (RANG_SMALL_DT2_SET - 32))                          \
   | (1u << (RANG_SMALL_DT2_RESET - 32))                        \
-  | (1u << (RANG_SMALL_DT3_SET - 32))                          \
-  | (1u << (RANG_SMALL_DT3_RESET - 32))                        \
 )
 
 #define MASKA_INPUT_SIGNALS_2 (                                \
-    (1u << (RANG_SMALL_DT4_SET - 64))                          \
+    (1u << (RANG_SMALL_DT3_SET - 64))                          \
+  | (1u << (RANG_SMALL_DT3_RESET - 64))                        \
+  | (1u << (RANG_SMALL_DT4_SET - 64))                          \
   | (1u << (RANG_SMALL_DT4_RESET - 64))                        \
   | (1u << (RANG_SMALL_LF1 - 64))                              \
   | (1u << (RANG_SMALL_LF2 - 64))                              \
@@ -703,7 +705,11 @@ enum __rang_output_led_df_reg
 
 #define MASKA_FOR_INPUT_SIGNALS_1 (                              \
     (1u << (RANG_PEREKLYUCHENNYA_RPN - 32))                      \
+  | (1u << (RANG_UBAVYTY_FROM_UPPER_LEVEL_RPN - 32))             \
+  | (1u << (RANG_UBAVYTY_FROM_KB_RPN - 32))                      \
   | (1u << (RANG_UBAVYTY_FROM_DV_RPN - 32))                      \
+  | (1u << (RANG_PRYBAVYTY_FROM_UPPER_LEVEL_RPN - 32))           \
+  | (1u << (RANG_PRYBAVYTY_FROM_KB_RPN - 32))                    \
   | (1u << (RANG_PRYBAVYTY_FROM_DV_RPN - 32))                    \
   | (1u << (RANG_BLOCK_STRUM_KOMP_RPN - 32))                     \
   | (1u << (RANG_ZOVNISHNJE_BLOCKUVANNJA_RPN - 32))              \
@@ -711,8 +717,6 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_NOMINALNA_POZYCIJA_RPN - 32))                   \
   | (1u << (RANG_N_POLOGENNJA_RPN - 32))                         \
   | (1u << (RANG_CLEAR_BLK_RPN - 32))                            \
-  | (1u << (RANG_UBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 32))       \
-  | (1u << (RANG_PRYBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 32))     \
 )
 
 #define MASKA_FOR_INPUT_SIGNALS_2 (                              \
@@ -736,11 +740,11 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_DF1_IN - 96))                                  \
   | (1u << (RANG_DF1_R -  96))                                  \
   | (1u << (RANG_DF2_IN -  96))                                 \
+  | (1u << (RANG_DF2_R - 96))                                  \
 )
 
 #define MASKA_FOR_INPUT_SIGNALS_4 (                            \
-    (1u << (RANG_DF2_R - 128))                                 \
-  | (1u << (RANG_DF3_IN - 128))                                \
+    (1u << (RANG_DF3_IN - 128))                                \
   | (1u << (RANG_DF3_R - 128))                                 \
   | (1u << (RANG_DF4_IN - 128))                                \
   | (1u << (RANG_DF4_R - 128))                                 \
@@ -823,18 +827,16 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_NOMINALNA_POZYCIJA_RPN - 32))                  \
   | (1u << (RANG_N_POLOGENNJA_RPN - 32))                        \
   | (1u << (RANG_CLEAR_BLK_RPN - 32))                           \
-  | (1u << (RANG_UBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 32))      \
-  | (1u << (RANG_PRYBAVYTY_FROM_KB_OR_UPPER_LEVEL_RPN - 32))    \
   | (1u << (RANG_BLOCKUVANNJA_RPN - 32))                        \
   | (1u << (RANG_RESET_DEFECT_RPN - 32))                        \
   | (1u << (RANG_PO1_U_OSN_RPN - 32))                           \
   | (1u << (RANG_PO1_U_OSN_KOMP_RPN - 32))                      \
+  | (1u << (RANG_VYJCHE_ZONY_RPN - 32))                         \
+  | (1u << (RANG_PO1_U_VSPOM_RPN - 32))                         \
 )
 
 #define MASKA_RPN_SIGNALS_2 (                                   \
-    (1u << (RANG_VYJCHE_ZONY_RPN - 64))                         \
-  | (1u << (RANG_PO1_U_VSPOM_RPN - 64))                         \
-  | (1u << (RANG_PO2_U_OSN_RPN - 64))                           \
+    (1u << (RANG_PO2_U_OSN_RPN - 64))                           \
   | (1u << (RANG_PO2_U_OSN_KOMP_RPN - 64))                      \
   | (1u << (RANG_NYJCHE_ZONY_RPN - 64))                         \
   | (1u << (RANG_PO3_U_OSN_RPN - 64))                           \
@@ -939,12 +941,12 @@ enum __rang_output_led_df_reg
 #define MASKA_UMIN_SIGNALS_2 (                                    \
     (1u << (RANG_BLOCK_UMIN1 - 64))                               \
   | (1u << (RANG_BLOCK_UMIN2 - 64))                               \
+  | (1u << (RANG_PO_UMIN1 - 64))                                  \
+  | (1u << (RANG_UMIN1 - 64))                                     \
 )
 
 #define MASKA_UMIN_SIGNALS_3 (                                    \
-    (1u << (RANG_PO_UMIN1 - 96))                                  \
-  | (1u << (RANG_UMIN1 - 96))                                     \
-  | (1u << (RANG_PO_UMIN2 - 96))                                  \
+    (1u << (RANG_PO_UMIN2 - 96))                                  \
   | (1u << (RANG_UMIN2 - 96))                                     \
 )
 
@@ -1004,12 +1006,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_DF1_R - 96))                                   \
   | (1u << (RANG_DF1_OUT - 96))                                 \
   | (1u << (RANG_DF2_IN - 96))                                  \
+  | (1u << (RANG_DF2_R - 96))                                   \
+  | (1u << (RANG_DF2_OUT - 96))                                 \
 )
 
 #define MASKA_EL_SIGNALS_4 (                                   \
-    (1u << (RANG_DF2_R - 128))                                 \
-  | (1u << (RANG_DF2_OUT - 128))                               \
-  | (1u << (RANG_DF3_IN - 128))                                \
+    (1u << (RANG_DF3_IN - 128))                                \
   | (1u << (RANG_DF3_R - 128))                                 \
   | (1u << (RANG_DF3_OUT - 128))                               \
   | (1u << (RANG_DF4_IN - 128))                                \
@@ -1039,12 +1041,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_DT4_SET - 128))                               \
   | (1u << (RANG_DT4_RESET - 128))                             \
   | (1u << (RANG_DT4_OUT - 128))                               \
+  | (1u << (RANG_D_AND1 - 128))                                \
+  | (1u << (RANG_D_AND2 - 128))                                \
 )
 
 #define MASKA_EL_SIGNALS_5 (                                   \
-    (1u << (RANG_D_AND1 - 160))                                \
-  | (1u << (RANG_D_AND2 - 160))                                \
-  | (1u << (RANG_D_AND3 - 160))                                \
+    (1u << (RANG_D_AND3 - 160))                                \
   | (1u << (RANG_D_AND4 - 160))                                \
   | (1u << (RANG_D_AND5 - 160))                                \
   | (1u << (RANG_D_AND6 - 160))                                \
@@ -1074,12 +1076,12 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_D_NOT6 - 160))                                \
   | (1u << (RANG_D_NOT7 - 160))                                \
   | (1u << (RANG_D_NOT8 - 160))                                \
+  | (1u << (RANG_D_NOT9 - 160))                                \
+  | (1u << (RANG_D_NOT10 - 160))                               \
 )
 
 #define MASKA_EL_SIGNALS_6 (                                   \
-    (1u << (RANG_D_NOT9 - 192))                                \
-  | (1u << (RANG_D_NOT10 - 192))                               \
-  | (1u << (RANG_D_NOT11 - 192))                               \
+    (1u << (RANG_D_NOT11 - 192))                               \
   | (1u << (RANG_D_NOT12 - 192))                               \
   | (1u << (RANG_D_NOT13 - 192))                               \
   | (1u << (RANG_D_NOT14 - 192))                               \
@@ -1130,23 +1132,25 @@ enum __rang_output_led_df_reg
 //Макска для блокування зміни груп  уставок
 /*****************************************/
 #define MASKA_SIGNALES_FOR_LOCK_GROUP_PICKUP_0  0
-#define MASKA_SIGNALES_FOR_LOCK_GROUP_PICKUP_1  0
+
+#define MASKA_SIGNALES_FOR_LOCK_GROUP_PICKUP_1 (              \
+     (1u << (RANG_VYJCHE_ZONY_RPN - 32))                      \
+)
 
 #define MASKA_SIGNALES_FOR_LOCK_GROUP_PICKUP_2 (              \
-     (1u << (RANG_VYJCHE_ZONY_RPN - 64))                      \
-   | (1u << (RANG_NYJCHE_ZONY_RPN - 64))                      \
+     (1u << (RANG_NYJCHE_ZONY_RPN - 64))                      \
    | (1u << (RANG_PO_UMAX1 - 64))                             \
    | (1u << (RANG_PRYSK_UBAVYTY_VID_UMAX1 - 64))              \
    | (1u << (RANG_BLOCK_PRYBAVYTY_VID_UMAX1 - 64))            \
    | (1u << (RANG_PO_UMAX2 - 64))                             \
    | (1u << (RANG_UMAX2 - 64))                                \
    | (1u << (RANG_BRP - 64))                                  \
+   | (1u << (RANG_PO_UMIN1 - 64))                             \
+   | (1u << (RANG_UMIN1 - 64))                                \
 )
 
 #define MASKA_SIGNALES_FOR_LOCK_GROUP_PICKUP_3 (              \
-     (1u << (RANG_PO_UMIN1 - 96))                             \
-   | (1u << (RANG_UMIN1 - 96))                                \
-   | (1u << (RANG_PO_UMIN2 - 96))                             \
+     (1u << (RANG_PO_UMIN2 - 96))                             \
    | (1u << (RANG_UMIN2 - 96))                                \
    | (1u << (RANG_PO_UP1 + 3*0 - 96))                         \
    | (1u << (RANG_UP1 + 3*0 - 96))                            \
@@ -1195,11 +1199,13 @@ enum __rang_output_led_df_reg
 //Макска моніторингу максимальної фазної напруги основного каналу
 /*****************************************/
 #define MASKA_MONITOTYNG_MAX_U_BASE_SIGNALES_0 0
-#define MASKA_MONITOTYNG_MAX_U_BASE_SIGNALES_1 0
+
+#define MASKA_MONITOTYNG_MAX_U_BASE_SIGNALES_1  (               \
+       (1u << (RANG_VYJCHE_ZONY_RPN - 32))                      \
+)     
 
 #define MASKA_MONITOTYNG_MAX_U_BASE_SIGNALES_2  (               \
-       (1u << (RANG_VYJCHE_ZONY_RPN - 64))                      \
-     | (1u << (RANG_PO3_U_OSN_RPN - 64))                        \
+       (1u << (RANG_PO3_U_OSN_RPN - 64))                        \
      | (1u << (RANG_PO_UMAX1 - 64))                             \
      | (1u << (RANG_PRYSK_UBAVYTY_VID_UMAX1 - 64))              \
      | (1u << (RANG_BLOCK_PRYBAVYTY_VID_UMAX1 - 64))            \
@@ -1217,11 +1223,13 @@ enum __rang_output_led_df_reg
 //Макска моніторингу максимальної фазної напруги допоміжного каналу
 /*****************************************/
 #define MASKA_MONITOTYNG_MAX_U_SECOND_SIGNALES_0 0
-#define MASKA_MONITOTYNG_MAX_U_SECOND_SIGNALES_1 0
+
+#define MASKA_MONITOTYNG_MAX_U_SECOND_SIGNALES_1 (              \
+       (1u << (RANG_PO1_U_VSPOM_RPN - 32))                      \
+)
 
 #define MASKA_MONITOTYNG_MAX_U_SECOND_SIGNALES_2 (              \
-       (1u << (RANG_PO1_U_VSPOM_RPN - 64))                      \
-     | (1u << (RANG_PO3_U_VSPOM_RPN - 64))                      \
+       (1u << (RANG_PO3_U_VSPOM_RPN - 64))                      \
 )
 
 #define MASKA_MONITOTYNG_MAX_U_SECOND_SIGNALES_3 0
@@ -1239,13 +1247,13 @@ enum __rang_output_led_df_reg
 #define MASKA_MONITOTYNG_MIN_U_BASE_SIGNALES_2 (              \
        (1u << (RANG_NYJCHE_ZONY_RPN - 64))                    \
      | (1u << (RANG_PO4_U_OSN_RPN - 64))                      \
+     | (1u << (RANG_PO_UMIN1 - 64))                           \
+     | (1u << (RANG_UMIN1 - 64))                              \
 )     
 
 #define MASKA_MONITOTYNG_MIN_U_BASE_SIGNALES_3 (              \
        (1u << (RANG_PO_UMIN2 - 96))                           \
      | (1u << (RANG_UMIN2 - 96))                              \
-     | (1u << (RANG_PO_UMIN1 - 96))                           \
-     | (1u << (RANG_UMIN1 - 96))                              \
 )     
 
 #define MASKA_MONITOTYNG_MIN_U_BASE_SIGNALES_4  0
