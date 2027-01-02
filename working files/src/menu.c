@@ -6257,6 +6257,7 @@ void main_manu_function(void)
                   else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                   {
                     edition_settings.type_control_location = current_settings.type_control_location;
+                    edition_settings.control_control_location = current_settings.control_control_location;
                   }
                   else if (current_ekran.current_level == EKRAN_DOPUSK_DV_UVV)
                   {
@@ -6776,7 +6777,9 @@ void main_manu_function(void)
                   }
                   else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                   {
-                    if (edition_settings.type_control_location != current_settings.type_control_location)
+                    if (
+                      (edition_settings.type_control_location != current_settings.type_control_location) ||
+                      (edition_settings.control_control_location != current_settings.control_control_location))
                       found_changes = 1;
                   }
                   else if (current_ekran.current_level == EKRAN_DOPUSK_DV_UVV)
@@ -7813,14 +7816,19 @@ void main_manu_function(void)
                   }
                   else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                   {
-                    if (check_data_setpoint(edition_settings.type_control_location, VALUE_TYPE_CONTROL_LOCATION_MIN, VALUE_TYPE_CONTROL_LOCATION_MAX) == 1)
+                    if (
+                      (check_data_setpoint(edition_settings.type_control_location, VALUE_TYPE_CONTROL_LOCATION_MIN, VALUE_TYPE_CONTROL_LOCATION_MAX) == 1) &&
+                      ((edition_settings.control_control_location & ((unsigned int) (~CTR_CONTROL_LOCATION_MASKA))) == 0))
                     {
-                      if (edition_settings.type_control_location != current_settings.type_control_location)
+                      if (
+                        (edition_settings.type_control_location != current_settings.type_control_location) ||
+                        (edition_settings.control_control_location != current_settings.control_control_location))
                       {
                         //Помічаємо, що поле структури зараз буде змінене
                         changed_settings = CHANGED_ETAP_EXECUTION;
 
                         current_settings.type_control_location = edition_settings.type_control_location;
+                        current_settings.control_control_location = edition_settings.control_control_location;
                         //Формуємо запис у таблиці настройок про зміну конфігурації і ініціюємо запис у EEPROM нових настройок
                         fix_change_settings(0, 1);
                       }
@@ -10885,10 +10893,23 @@ void main_manu_function(void)
                 }
                 else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                 {
-                  //Редагування числа
-                  edition_settings.type_control_location++;
-                  if (edition_settings.type_control_location > VALUE_TYPE_CONTROL_LOCATION_MAX)
-                    edition_settings.type_control_location = VALUE_TYPE_CONTROL_LOCATION_MIN;
+                  if (current_ekran.index_position == INDEX_ML_CTRLCL_TYPE)
+                  {
+                    //Редагування числа
+                    edition_settings.type_control_location++;
+                    if (edition_settings.type_control_location > VALUE_TYPE_CONTROL_LOCATION_MAX)
+                      edition_settings.type_control_location = VALUE_TYPE_CONTROL_LOCATION_MIN;
+                  }
+                  else if (current_ekran.index_position == INDEX_ML_CTRLCL_PARITY)
+                  {
+                    unsigned int maska = 0;
+
+                    //Виділяємо, який біт треба міняти
+                    maska = MASKA_FOR_BIT(INDEX_ML_CTRLCL_PARITY - _CTRL_CONTROL_LOCATION_BIT_SETTINGS);
+
+                    //Міняємо на протилежний відповідний біт для вибраної позиції
+                    edition_settings.control_control_location ^= maska;
+                  }
 
                   //Формуємо екран інформації по контролю положення РПН
                   make_ekran_type_control_location();
@@ -11727,10 +11748,23 @@ void main_manu_function(void)
                 }
                 else if (current_ekran.current_level == EKRAN_CHOOSE_TYPE_CONTROL_LOCATION)
                 {
-                  //Редагування числа
-                  edition_settings.type_control_location--;
-                  if (edition_settings.type_control_location < VALUE_TYPE_CONTROL_LOCATION_MIN)
-                    edition_settings.type_control_location = VALUE_TYPE_CONTROL_LOCATION_MAX;
+                  if (current_ekran.index_position == INDEX_ML_CTRLCL_TYPE)
+                  {
+                    //Редагування числа
+                    edition_settings.type_control_location--;
+                    if (edition_settings.type_control_location < VALUE_TYPE_CONTROL_LOCATION_MIN)
+                      edition_settings.type_control_location = VALUE_TYPE_CONTROL_LOCATION_MAX;
+                  }
+                  else if (current_ekran.index_position == INDEX_ML_CTRLCL_PARITY)
+                  {
+                    unsigned int maska = 0;
+
+                    //Виділяємо, який біт треба міняти
+                    maska = MASKA_FOR_BIT(INDEX_ML_CTRLCL_PARITY - _CTRL_CONTROL_LOCATION_BIT_SETTINGS);
+
+                    //Міняємо на протилежний відповідний біт для вибраної позиції
+                    edition_settings.control_control_location ^= maska;
+                  }
 
                   //Формуємо екран інформації по типу контролю положення РПН
                   make_ekran_type_control_location();

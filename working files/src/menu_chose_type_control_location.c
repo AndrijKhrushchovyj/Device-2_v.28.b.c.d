@@ -353,11 +353,15 @@ void make_ekran_timeout_control_location(void)
 void make_ekran_type_control_location(void)
 {
   const unsigned char name_string[MAX_NAMBER_LANGUAGE][MAX_ROW_FOR_TYPE_CONTROL_LOCATION][MAX_COL_LCD] =
-    {
-      {" Контр.положения"},
-      {" Контроль стану "},
-      {"  Pos.Checking  "},
-      {" Контр.положения"}};
+    {{{" Контр.положения"},
+      {"   ДДККП Парн.  "}},
+     {{" Контроль стану "},
+      {"   ДДККП Парн.  "}},
+     {{"  Pos.Checking  "},
+      {"  BCDPC Parity  "}},
+     {{" Контр.положения"},
+      {"   ДДККП Парн.  "}}};
+
   int const index_language = index_language_in_array(current_settings.language);
 
   unsigned int position_temp = current_ekran.index_position;
@@ -380,36 +384,50 @@ void make_ekran_type_control_location(void)
       else
       {
         //У парному номері рядку виводимо значення уставки
-        const unsigned char information[MAX_NAMBER_LANGUAGE][MAX_TYPE_CONTROL_LOCATION + 1][MAX_COL_LCD] =
-          {
-            {"   Логический   ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "     Ошибка     "},
-            {"    Логічний    ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "    Помилка     "},
-            {"     Logic      ", "   Logometer    ", "     Selsyn     ", "     BCDPC      ", "     Error      "},
-            {"   Логический   ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "     Ошибка     "}};
-        const unsigned int cursor_x[MAX_NAMBER_LANGUAGE][MAX_TYPE_CONTROL_LOCATION + 1] =
-          {
-            {2, 3, 3, 4, 4},
-            {3, 3, 3, 4, 3},
-            {4, 2, 4, 4, 4},
-            {2, 3, 3, 4, 4}};
-
-        unsigned int temp_data;
-        if (current_ekran.edition == 0)
-          temp_data = current_settings.type_control_location;
-        else
-          temp_data = edition_settings.type_control_location;
-
-        if (temp_data < MAX_TYPE_CONTROL_LOCATION)
+        if (index_of_ekran_tmp == INDEX_ML_CTRLCL_TYPE)
         {
-          for (unsigned int j = 0; j < MAX_COL_LCD; j++)
-            working_ekran[i][j] = information[index_language][temp_data][j];
-          current_ekran.position_cursor_x = cursor_x[index_language][temp_data];
+          const unsigned char information[MAX_NAMBER_LANGUAGE][MAX_TYPE_CONTROL_LOCATION + 1][MAX_COL_LCD] =
+            {
+              {"   Логический   ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "     Ошибка     "},
+              {"    Логічний    ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "    Помилка     "},
+              {"     Logic      ", "   Logometer    ", "     Selsyn     ", "     BCDPC      ", "     Error      "},
+              {"   Логический   ", "    Логометр    ", "    Сельсин     ", "     ДДККП      ", "     Ошибка     "}};
+          const unsigned int cursor_x[MAX_NAMBER_LANGUAGE][MAX_TYPE_CONTROL_LOCATION + 1] =
+            {
+              {2, 3, 3, 4, 4},
+              {3, 3, 3, 4, 3},
+              {4, 2, 4, 4, 4},
+              {2, 3, 3, 4, 4}};
+
+          unsigned int temp_data;
+          if (current_ekran.edition == 0)
+            temp_data = current_settings.type_control_location;
+          else
+            temp_data = edition_settings.type_control_location;
+
+          if (temp_data < MAX_TYPE_CONTROL_LOCATION)
+          {
+            for (unsigned int j = 0; j < MAX_COL_LCD; j++)
+              working_ekran[i][j] = information[index_language][temp_data][j];
+            current_ekran.position_cursor_x = cursor_x[index_language][temp_data];
+          }
+          else
+          {
+            for (unsigned int j = 0; j < MAX_COL_LCD; j++)
+              working_ekran[i][j] = information[index_language][MAX_TYPE_CONTROL_LOCATION][j];
+            current_ekran.position_cursor_x = cursor_x[index_language][MAX_TYPE_CONTROL_LOCATION];
+          }
         }
-        else
+        else if (index_of_ekran_tmp == INDEX_ML_CTRLCL_PARITY)
         {
+          unsigned int const index_ctr = index_of_ekran_tmp - _CTRL_CONTROL_LOCATION_BIT_SETTINGS;
+
+          unsigned int const temp_data = (current_ekran.edition == 0) ? current_settings.control_control_location : edition_settings.control_control_location;
+
           for (unsigned int j = 0; j < MAX_COL_LCD; j++)
-            working_ekran[i][j] = information[index_language][MAX_TYPE_CONTROL_LOCATION][j];
-          current_ekran.position_cursor_x = cursor_x[index_language][MAX_TYPE_CONTROL_LOCATION];
+            working_ekran[i][j] = information_off_on[index_language][(temp_data >> index_ctr) & 0x1][j];
+          if (position_temp == index_of_ekran_tmp)
+            current_ekran.position_cursor_x = cursor_x_off_on[index_language][(temp_data >> index_ctr) & 0x1];
         }
       }
     }
@@ -423,11 +441,8 @@ void make_ekran_type_control_location(void)
   //Відображення курору по вертикалі і курсор завжди має бути у полі із значенням устаки
   current_ekran.position_cursor_y = ((position_temp << 1) + 1) & (MAX_ROW_LCD - 1);
 
-  //Курсор видимий, якщо ми у режимі редагування
-  if (current_ekran.edition == 0)
-    current_ekran.cursor_on = 0;
-  else
-    current_ekran.cursor_on = 1;
+  //Курсор видимий
+  current_ekran.cursor_on = 1;
 
   //Курсор не мигає, якщо ми у режимі редагування
   if (current_ekran.edition == 0)

@@ -175,8 +175,9 @@ typedef struct
 
   //Тип контролю положення РПН
   int type_control_location; // 0 - "Логічний"
-                             // 1 - "Логометр"
-                             // 2 - "Сельсин"
+  // 1 - "Логометр"
+  // 2 - "Сельсин"
+  unsigned int control_control_location;
 
   unsigned int TCurrent1; //Коефіцієнт трансформації для трансформатора струмів 1
   unsigned int TCurrent2; //Коефіцієнт трансформації для трансформатора струмів 2

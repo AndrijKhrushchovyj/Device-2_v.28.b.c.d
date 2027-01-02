@@ -1418,6 +1418,7 @@ void min_settings(__SETTINGS *target_label)
   target_label->number_steps_rpn = NUMBER_STEPS_RPN_WORK;
   target_label->number_step_nominal_rpn = LOCATION_RPN_WORK;
   target_label->type_control_location = VALUE_TYPE_CONTROL_LOCATION_WORK;
+  target_label->control_control_location = 0;
   current_step_logical = NUMBER_STEPS_RPN_UNDEFINED;
 
   target_label->timeout_fix_loc = TIMEOUT_FIX_LOC_WORK;
