@@ -93,8 +93,6 @@ enum _error_id
 
   ERROR_SELECT_GRUPY_USRAVOK,
 
-  ERROR_BCDPC,
-
   ERROR_BA_1_FIX,
   ERROR_BA_1_CTLR,
   ERROR_BDVV5_1_FIX,
@@ -271,7 +269,6 @@ enum _error_id
     " Ош.внешней SRAM", \
     " Ош.внутр.FLASH ", \
     " Ош.выб.гр.уст. ", \
-    " Ош.ДДККП       ", \
     " БА1 от.        ", \
     " БА1 п.         ", \
     " БДВВ5_1 от.    ", \
@@ -380,7 +377,6 @@ enum _error_id
     " Пом.зовн.SRAM  ", \
     " Пом.внутр.FLASH", \
     " Пом.виб.гр.уст.", \
-    " Пом.ДДККП      ", \
     " БА1 від.       ", \
     " БА1 п.         ", \
     " БДВВ5_1 від.   ", \
@@ -489,7 +485,6 @@ enum _error_id
     " Ext SRAM Er    ", \
     " Flash Mem Er   ", \
     " SP Gr Sel Er   ", \
-    " BCDPC Er       ", \
     " AIU01 abs      ", \
     " AIU01 ver      ", \
     " BIOU05_1 abs   ", \
@@ -598,7 +593,6 @@ enum _error_id
     " Ош.внешней SRAM", \
     " Ош.внутр.FLASH ", \
     " Ош.выб.гр.уст. ", \
-    " Ош.ДДККП       ", \
     " БА1 от.        ", \
     " БА1 п.         ", \
     " БДВВ5_1 от.    ", \

@@ -249,6 +249,7 @@ const uint32_t small_big_rang[NUMBER_TOTAL_SIGNAL_FOR_RANG_SMALL] =
     RANG_BCD_3_BIT,
     RANG_BCD_4_BIT,
     RANG_BCD_5_BIT,
+    RANG_BCD_EVEN_BIT,
 
 #if (((MODYFIKACIA_VERSII_PZ / 10) & 0x1) != 0)
     RANG_BLOCK_IN_GOOSE1 + 0,

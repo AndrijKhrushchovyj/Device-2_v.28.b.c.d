@@ -1992,11 +1992,11 @@ inline int control_pologennja_part1(unsigned int *p_active_functions)
     (_CHECK_SET_BIT(p_active_functions, RANG_BCD_5_BIT) != 0) * 2;
   if (low_trtrad > 9)
   {
-    _SET_BIT(set_diagnostyka, ERROR_BCDPC);
+    _SET_BIT(p_active_functions, RANG_BCD_ERR_BIT);
   }
   else
   {
-    _CLEAR_BIT(set_diagnostyka, ERROR_BCDPC);
+    _CLEAR_BIT(p_active_functions, RANG_BCD_ERR_BIT);
   }
 
   //Діагностика достовірності значення номінального положення
@@ -2077,8 +2077,7 @@ inline int control_pologennja_part1(unsigned int *p_active_functions)
   }
   else if (
     (current_settings.type_control_location == 3) &&
-    (_CHECK_SET_BIT(diagnostyka, ERROR_BCDPC) == 0) &&
-    (_CHECK_SET_BIT(set_diagnostyka, ERROR_BCDPC) == 0))
+    (_CHECK_SET_BIT(p_active_functions, RANG_BCD_ERR_BIT) == 0))
   {
     current_step = 10 * high_trtrad + low_trtrad;
     current_step_logical = current_step;
@@ -5398,6 +5397,7 @@ inline void main_protection(void)
     active_functions[RANG_BCD_3_BIT >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_BCD_3_BIT) != 0) << (RANG_BCD_3_BIT & 0x1f);
     active_functions[RANG_BCD_4_BIT >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_BCD_4_BIT) != 0) << (RANG_BCD_4_BIT & 0x1f);
     active_functions[RANG_BCD_5_BIT >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_BCD_5_BIT) != 0) << (RANG_BCD_5_BIT & 0x1f);
+    active_functions[RANG_BCD_EVEN_BIT >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_BCD_EVEN_BIT) != 0) << (RANG_BCD_EVEN_BIT & 0x1f);
 
     //РПН
     active_functions[RANG_OSNOVNYJ_TN2_RPN >> 5] |= (_CHECK_SET_BIT(temp_value_for_activated_function, RANG_SMALL_OSNOVNYJ_TN2_RPN) != 0) << (RANG_OSNOVNYJ_TN2_RPN & 0x1f);

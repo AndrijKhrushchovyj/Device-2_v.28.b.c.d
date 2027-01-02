@@ -70,6 +70,7 @@ enum __rang_small
   RANG_SMALL_BCD_3_BIT,
   RANG_SMALL_BCD_4_BIT,
   RANG_SMALL_BCD_5_BIT,
+  RANG_SMALL_BCD_EVEN_BIT,
 
   RANG_SMALL_BLOCK_IN_GOOSE1,
 
@@ -206,6 +207,9 @@ enum __rang_output_led_df_reg
   RANG_BCD_3_BIT,
   RANG_BCD_4_BIT,
   RANG_BCD_5_BIT,
+  RANG_BCD_EVEN_BIT,
+  RANG_BCD_ERR_BIT,
+  RANG_BLCK_CHANGE_N_POS_BIT,
   RANG_DETECT_n_EQUAL_1,
   RANG_DETECT_n_EQUAL_N,
 
@@ -667,6 +671,7 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_BCD_3_BIT - 0))                        \
   | (1u << (RANG_SMALL_BCD_4_BIT - 0))                        \
   | (1u << (RANG_SMALL_BCD_5_BIT - 0))                        \
+  | (1u << (RANG_SMALL_BCD_EVEN_BIT - 0))                     \
   | (1u << (RANG_SMALL_BLOCK_IN_GOOSE1 + 0 - 0))              \
   | (1u << (RANG_SMALL_BLOCK_IN_GOOSE1 + 1 - 0))              \
   | (1u << (RANG_SMALL_BLOCK_IN_GOOSE1 + 2 - 0))              \
@@ -842,6 +847,7 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_SMALL_BCD_3_BIT - 0))                         \
   | (1u << (RANG_SMALL_BCD_4_BIT - 0))                         \
   | (1u << (RANG_SMALL_BCD_5_BIT - 0))                         \
+  | (1u << (RANG_SMALL_BCD_EVEN_BIT - 0))                      \
   | (1u << (RANG_SMALL_BLOCK_IN_GOOSE1 + 0 - 0))               \
   | (1u << (RANG_SMALL_BLOCK_IN_GOOSE1 + 1 - 0))               \
   | (1u << (RANG_SMALL_BLOCK_IN_GOOSE1 + 2 - 0))               \
@@ -959,6 +965,7 @@ enum __rang_output_led_df_reg
   | (1u << (RANG_BCD_3_BIT - 0))                                 \
   | (1u << (RANG_BCD_4_BIT - 0))                                 \
   | (1u << (RANG_BCD_5_BIT - 0))                                 \
+  | (1u << (RANG_BCD_EVEN_BIT - 0))                              \
   | (1u << (RANG_BLOCK_IN_GOOSE1 +  0 - 0))                      \
   | (1u << (RANG_BLOCK_IN_GOOSE1 +  1 - 0))                      \
   | (1u << (RANG_BLOCK_IN_GOOSE1 +  2 - 0))                      \

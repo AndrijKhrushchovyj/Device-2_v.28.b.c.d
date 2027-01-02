@@ -93,8 +93,6 @@ enum _error_id
 
   ERROR_SELECT_GRUPY_USRAVOK,
 
-  ERROR_BCDPC,
-
   ERROR_CPU_RECEIVING_CANAL_1,
   ERROR_CPU_RECEIVED_PACKET_CANAL_1,
   ERROR_CPU_ANSWER_CANAL_1,
@@ -325,7 +323,6 @@ MAX_ROW_FOR_DIAGNOSTYKA
     " Ош.внешней SRAM", \
     " Ош.внутр.FLASH ", \
     " Ош.выб.гр.уст. ", \
-    " Ош.ДДККП       ", \
     "ЦП:Ош.приема к.1", \
     "ЦП:Ош.пакета к.1", \
     "ЦП:Ош.ответа к.1", \
@@ -451,7 +448,6 @@ MAX_ROW_FOR_DIAGNOSTYKA
     " Пом.зовн.SRAM  ", \
     " Пом.внутр.FLASH", \
     " Пом.виб.гр.уст.", \
-    " Пом.ДДККП      ", \
     "ЦП:Пом.прийм.к.1", \
     " ЦП:Пом.п-ту к.1", \
     " ЦП:Пом.відп.к.1", \
@@ -577,7 +573,6 @@ MAX_ROW_FOR_DIAGNOSTYKA
     " Ext SRAM Er    ", \
     " Flash Mem Er   ", \
     " SP Gr Sel Er   ", \
-    " BCDPC Er       ", \
     " CPU:Rec Ch1 err", \
     "CPU:Pack Ch1 err", \
     "CPU:Send Ch1 err", \
@@ -703,7 +698,6 @@ MAX_ROW_FOR_DIAGNOSTYKA
     " Ош.внешней SRAM", \
     " Ош.внутр.FLASH ", \
     " Ош.выб.гр.уст. ", \
-    " Ош.ДДККП       ", \
     "ЦП:Ош.приема к.1", \
     "ЦП:Ош.пакета к.1", \
     "ЦП:Ош.ответа к.1", \
